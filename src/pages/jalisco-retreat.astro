@@ -159,11 +159,11 @@ const faq = [
 
 const csp = [
   "default-src 'self'",
-  "script-src 'self' https://www.googletagmanager.com",
+  "script-src 'self' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com",
+  "img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com",
   "font-src 'self'",
-  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
+  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com",
   "media-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",
@@ -194,7 +194,7 @@ const vid = (n: string) => `${base}/video/lp/${n}`;
   <link rel="icon" href={`${base}/icons/icon.svg`} type="image/svg+xml" />
   <meta name="theme-color" content="#050a08" />
 </head>
-<body class="lp" data-ga={site.ga4Id || undefined} data-base={base}>
+<body class="lp" data-ga={site.ga4Id || undefined} data-base={base} data-ads={site.googleAds.id || undefined} data-ads-call={site.googleAds.bookCallLabel || undefined} data-ads-wa={site.googleAds.whatsappLabel || undefined}>
 
 <!-- The glowing jungle: a fixed backdrop behind the whole page (parallax as you scroll) -->
 <div class="lp-hero__scene" id="scene" aria-hidden="true"></div>
@@ -581,7 +581,7 @@ const vid = (n: string) => `${base}/video/lp/${n}`;
 
 <a class="lp-sticky" href={call} data-track="book_call">Book a free call</a>
 
-<CookieBanner lang="en" />
+<CookieBanner lang="en" marketing />
 <script is:inline src={`${base}/js/site.js?v=${v}`} defer></script>
 
 <script>
@@ -623,6 +623,26 @@ const vid = (n: string) => `${base}/video/lp/${n}`;
   }
   setTimeout(() => { loader.classList.add('gone'); showUI(); }, 2200);
   setTimeout(unlock, 4000);
+
+  // Google Ads: the tag starts only after the visitor allows Marketing cookies,
+  // then a click on "Book a free call" or WhatsApp counts as a conversion.
+  const gtag = (...args: unknown[]) => (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.(...args);
+  const ads = { id: document.body.dataset.ads, call: document.body.dataset.adsCall, wa: document.body.dataset.adsWa };
+  let adsOn = false;
+  function startAds(c: { marketing?: boolean } | null) {
+    if (adsOn || !ads.id || !c?.marketing) return;
+    adsOn = true;
+    gtag('config', ads.id);
+  }
+  try { startAds(JSON.parse(localStorage.getItem('mexisol-consent-v1') || 'null')); } catch { /* storage blocked */ }
+  document.addEventListener('mexisol:consent', (e) => startAds((e as CustomEvent).detail));
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href]');
+    if (!a || !adsOn) return;
+    const label = a.dataset.track === 'book_call' || /info\.mexisol\.world\/widget/.test(a.href) ? ads.call
+      : /wa\.me\//.test(a.href) ? ads.wa : undefined;
+    if (label) gtag('event', 'conversion', { send_to: `${ads.id}/${label}` });
+  });
 
   // Menu stays on screen; it gets a dark glass background once you scroll
   const onScroll = () => head.classList.toggle('solid', window.scrollY > 40);

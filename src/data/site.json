@@ -29,6 +29,11 @@
     "longitude": -102.8346738
   },
   "ga4Id": "G-VQWELQMWCC",
+  "googleAds": {
+    "id": "",
+    "bookCallLabel": "",
+    "whatsappLabel": ""
+  },
   "turnstileSiteKey": "0x4AAAAAAFcEbJ_lazXp8ZNc",
   "formEndpoint": "https://mexisol-form.mexisol.workers.dev",
   "booking": {

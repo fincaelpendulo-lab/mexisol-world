@@ -125,13 +125,16 @@
   var options = document.querySelector('[data-cookie-options]');
   var consent = readConsent();
 
+  // Marketing (Google Ads) is only offered on pages that load the Ads tag (the ads landing).
+  var hasMarketing = !!(options && options.marketing);
   function applyConsent(c) {
     window.gtag('consent', 'update', {
       analytics_storage: c.analytics ? 'granted' : 'denied',
-      ad_storage: 'denied',
-      ad_user_data: 'denied',
+      ad_storage: c.marketing ? 'granted' : 'denied',
+      ad_user_data: c.marketing ? 'granted' : 'denied',
       ad_personalization: 'denied',
     });
+    document.dispatchEvent(new CustomEvent('mexisol:consent', { detail: c }));
   }
   function showBanner(customize) {
     if (!banner) return;
@@ -140,6 +143,7 @@
     var c = consent || { analytics: false, media: false };
     options.analytics.checked = !!c.analytics;
     options.media.checked = !!c.media;
+    if (hasMarketing) options.marketing.checked = !!c.marketing;
     setCustomize(!!customize);
   }
   function hideBanner() {
@@ -154,7 +158,8 @@
     if (open) options.analytics.focus();
   }
   function choose(c) {
-    consent = { analytics: !!c.analytics, media: !!c.media, at: new Date().toISOString() };
+    var marketing = hasMarketing ? !!c.marketing : !!(consent && consent.marketing);
+    consent = { analytics: !!c.analytics, media: !!c.media, marketing: marketing, at: new Date().toISOString() };
     writeConsent(consent);
     applyConsent(consent);
     hideBanner();
@@ -164,15 +169,17 @@
       var btn = e.target.closest('[data-cookie]');
       if (!btn) return;
       var action = btn.getAttribute('data-cookie');
-      if (action === 'accept') choose({ analytics: true, media: true });
-      else if (action === 'reject') choose({ analytics: false, media: false });
+      if (action === 'accept') choose({ analytics: true, media: true, marketing: true });
+      else if (action === 'reject') choose({ analytics: false, media: false, marketing: false });
       else if (action === 'customize') setCustomize(true);
-      else if (action === 'save') choose({ analytics: options.analytics.checked, media: options.media.checked });
+      else if (action === 'save') choose({ analytics: options.analytics.checked, media: options.media.checked, marketing: hasMarketing && options.marketing.checked });
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-cookie-settings]'), function (b) {
       b.addEventListener('click', function () { showBanner(true); });
     });
-    if (consent) applyConsent(consent); else showBanner(false);
+    if (consent) applyConsent(consent);
+    // Ask again on the ads landing if the visitor chose before Marketing existed
+    if (!consent || (hasMarketing && consent.marketing === undefined)) showBanner(false);
   }
 
   /* ---------- YouTube facade (youtube-nocookie, loads on click) ---------- */

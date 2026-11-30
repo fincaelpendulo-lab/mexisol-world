@@ -18,6 +18,7 @@ window.gtag('consent', 'default', {
 try {
   var saved = JSON.parse(localStorage.getItem('mexisol-consent-v1') || 'null');
   if (saved && saved.analytics) window.gtag('consent', 'update', { analytics_storage: 'granted' });
+  if (saved && saved.marketing) window.gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted' });
 } catch (e) { /* storage blocked */ }
 var gaId = document.currentScript && document.currentScript.getAttribute('data-ga');
 if (gaId) {

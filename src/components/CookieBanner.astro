@@ -3,17 +3,17 @@
 // until the visitor allows it. public/js/site.js stores the choice.
 import { href } from '../lib/url';
 
-interface Props { lang?: 'en' | 'es'; }
-const { lang = 'en' } = Astro.props;
+interface Props { lang?: 'en' | 'es'; /** Adds the Marketing choice (Google Ads). Only on pages that load the Ads tag. */ marketing?: boolean; }
+const { lang = 'en', marketing = false } = Astro.props;
 const t = lang === 'es'
-  ? { text: 'Usamos cookies para contar visitas y saber qué páginas ayudan, y YouTube pone las suyas cuando reproduces nuestro video. No guardamos nada en tu dispositivo hasta que elijas.', policy: 'Lee nuestro aviso de privacidad', privacy: '/es/privacidad#cookies', choose: 'Elige qué permitir', essential: 'Esenciales', essentialText: 'Recuerdan esta elección. Siempre activas.', analytics: 'Analítica', analyticsText: 'Google Analytics, para contar visitas y clics.', video: 'Video', videoText: 'YouTube, para reproducir el video de nuestras páginas.', reject: 'Rechazar', customize: 'Personalizar', save: 'Guardar', accept: 'Aceptar todo' }
-  : { text: 'We use cookies to count visits and see which pages help people, and YouTube sets its own when you play our video. Nothing is stored on your device until you choose.', policy: 'Read our privacy policy', privacy: '/privacy#cookies', choose: 'Choose what to allow', essential: 'Essential', essentialText: 'Remembers this choice. Always on.', analytics: 'Analytics', analyticsText: 'Google Analytics, to count visits and clicks.', video: 'Video', videoText: 'YouTube, to play the video on our pages.', reject: 'Reject', customize: 'Customize', save: 'Save choices', accept: 'Accept all' };
+  ? { text: 'Usamos cookies para contar visitas y saber qué páginas ayudan, y YouTube pone las suyas cuando reproduces nuestro video. No guardamos nada en tu dispositivo hasta que elijas.', policy: 'Lee nuestro aviso de privacidad', privacy: '/es/privacidad#cookies', choose: 'Elige qué permitir', essential: 'Esenciales', essentialText: 'Recuerdan esta elección. Siempre activas.', analytics: 'Analítica', analyticsText: 'Google Analytics, para contar visitas y clics.', video: 'Video', videoText: 'YouTube, para reproducir el video de nuestras páginas.', marketing: 'Marketing', marketingText: 'Google Ads, para saber si un anuncio te trajo hasta aquí y agendaste una llamada.', textAds: 'Usamos cookies para contar visitas, saber si un anuncio te trajo hasta aquí y reproducir videos. No guardamos nada en tu dispositivo hasta que elijas.', reject: 'Rechazar', customize: 'Personalizar', save: 'Guardar', accept: 'Aceptar todo' }
+  : { text: 'We use cookies to count visits and see which pages help people, and YouTube sets its own when you play our video. Nothing is stored on your device until you choose.', policy: 'Read our privacy policy', privacy: '/privacy#cookies', choose: 'Choose what to allow', essential: 'Essential', essentialText: 'Remembers this choice. Always on.', analytics: 'Analytics', analyticsText: 'Google Analytics, to count visits and clicks.', video: 'Video', videoText: 'YouTube, to play the video on our pages.', marketing: 'Marketing', marketingText: 'Google Ads, to know if an ad brought you here and you booked a call.', textAds: 'We use cookies to count visits, to know if an ad brought you here and to play videos. Nothing is stored on your device until you choose.', reject: 'Reject', customize: 'Customize', save: 'Save choices', accept: 'Accept all' };
 ---
 <section class="cookie" data-cookie-banner hidden aria-labelledby="cookie-title" role="region">
   <div class="cookie__inner">
     <div class="cookie__text">
       <h2 id="cookie-title" class="t-title">Cookies</h2>
-      <p>{t.text} <a href={href(t.privacy)}>{t.policy}</a>.</p>
+      <p>{marketing ? t.textAds : t.text} <a href={href(t.privacy)}>{t.policy}</a>.</p>
     </div>
     <form class="cookie__options" data-cookie-options hidden>
       <fieldset>
@@ -21,6 +21,7 @@ const t = lang === 'es'
         <label class="cookie__check"><input type="checkbox" checked disabled /> <span><strong class="cookie__name">{t.essential}</strong> {t.essentialText}</span></label>
         <label class="cookie__check"><input type="checkbox" name="analytics" /> <span><strong class="cookie__name">{t.analytics}</strong> {t.analyticsText}</span></label>
         <label class="cookie__check"><input type="checkbox" name="media" /> <span><strong class="cookie__name">{t.video}</strong> {t.videoText}</span></label>
+        {marketing && <label class="cookie__check"><input type="checkbox" name="marketing" /> <span><strong class="cookie__name">{t.marketing}</strong> {t.marketingText}</span></label>}
       </fieldset>
     </form>
     <div class="cookie__actions">
