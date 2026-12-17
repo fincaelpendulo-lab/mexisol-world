@@ -105,9 +105,9 @@ Medical screening is required before any retreat. We review your medications, ta
 
 A retreat is not therapy, and it is not a treatment. It is a space for inner work, held with care.
 
-## A women's retreat at the Finca this November
+## A women's retreat at the Finca in November 2026
 
-From November 23 to 29, 2026, the women's retreat *Danzando entre la Tierra y las estrellas* takes place at Finca El Péndulo with Araisis. It is Araisis's program, held in Spanish. According to the [retreat page](../es/retiro-de-mujeres), it includes:
+From November 23 to 29, 2026, the women's retreat *Danzando entre la Tierra y las estrellas* took place at Finca El Péndulo with Araisis. It was Araisis's program, held in Spanish. It included:
 
 - Two ceremonies with *niños santos*, the sacred mushrooms
 - Live medicine music
@@ -116,7 +116,7 @@ From November 23 to 29, 2026, the women's retreat *Danzando entre la Tierra y la
 - Movement, sensuality and connection with your body, self-love rituals and guided meditations
 - Time in nature, integration, rest and temazcal
 
-Bookings are handled by Araisis, and their team schedules a short call with you before confirming your place. If the dates or the Spanish format do not suit you, our next psilocybin retreat with Krista runs from February 13 to 19, 2027. See all [upcoming retreats](../upcoming-retreats).
+There is no women's retreat on the calendar right now. Our next psilocybin retreat with Krista runs from February 13 to 19, 2027. See all [upcoming retreats](../upcoming-retreats).
 
 ## Frequently asked questions
 

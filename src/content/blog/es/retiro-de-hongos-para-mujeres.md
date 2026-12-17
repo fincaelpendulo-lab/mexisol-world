@@ -105,9 +105,9 @@ La evaluación médica es obligatoria antes de cualquier retiro. Revisamos tus m
 
 Un retiro no es terapia ni un tratamiento. Es un espacio para el trabajo interior, sostenido con cuidado.
 
-## Un retiro para mujeres en la Finca este noviembre
+## Un retiro para mujeres en la Finca en noviembre de 2026
 
-Del 23 al 29 de noviembre de 2026 se realiza en Finca El Péndulo el retiro para mujeres *Danzando entre la Tierra y las estrellas*, con Araisis. Es un programa de Araisis y es en español. Según la [página del retiro](../retiro-de-mujeres), incluye:
+Del 23 al 29 de noviembre de 2026 se realizó en Finca El Péndulo el retiro para mujeres *Danzando entre la Tierra y las estrellas*, con Araisis. Fue un programa de Araisis, en español. Incluyó:
 
 - Dos ceremonias con niños santos, los hongos sagrados
 - Música medicina en vivo
@@ -116,7 +116,7 @@ Del 23 al 29 de noviembre de 2026 se realiza en Finca El Péndulo el retiro para
 - Movimiento, sensualidad y conexión con tu cuerpo, rituales de amor propio y meditaciones guiadas
 - Tiempo en la naturaleza, integración, descanso y temazcal
 
-Las reservas las gestiona Araisis, y su equipo agenda una llamada breve contigo antes de confirmar tu lugar. Si las fechas no te acomodan, nuestro siguiente retiro de psilocibina con Krista es del 13 al 19 de febrero de 2027. Consulta todos los [próximos retiros](../proximos-retiros).
+Por ahora no hay un retiro para mujeres en el calendario. Nuestro siguiente retiro de psilocibina con Krista es del 13 al 19 de febrero de 2027. Consulta todos los [próximos retiros](../proximos-retiros).
 
 ## Preguntas frecuentes
 

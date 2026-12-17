@@ -25,8 +25,9 @@ ErrorDocument 404 /404.html
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^(.+)/$ /$1 [R=301,L]
 
-  # The women's retreat is held in Spanish; its page only exists in Spanish.
-  RewriteRule ^womens-retreat/?$ /es/retiro-de-mujeres [R=301,L]
+  # The women's retreat (November 2026) is over and its page is gone: send visitors to the calendar.
+  RewriteRule ^womens-retreat/?$ /upcoming-retreats [R=301,L]
+  RewriteRule ^es/retiro-de-mujeres/?$ /es/proximos-retiros [R=301,L]
 
   # The earlier name: any spelling lands on the page that explains the change.
   RewriteRule ^(mexisoul|mexisoulretreats|mexi-soul|mexisoul-retreat)/?$ /mexisoul-retreats [R=301,L]
