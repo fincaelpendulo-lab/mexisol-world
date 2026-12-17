@@ -1,0 +1,146 @@
+---
+// "MexiSoul Retreats is now MexiSol World": the page people land on when they search for the
+// earlier name. Says plainly what stayed the same and where to go next. English and Spanish.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../Button.astro';
+import Photo from '../Photo.astro';
+import Reviews from '../Reviews.astro';
+import site from '../../data/site.json';
+import rooms from '../../data/rooms.json';
+import { href, whatsappUrl } from '../../lib/url';
+import { localize, type Lang } from '../../lib/i18n';
+import { faqPage, person, listings } from '../../lib/schema';
+
+interface Props { lang?: Lang; }
+const { lang = 'en' } = Astro.props;
+const es = lang === 'es';
+const path = localize('/mexisoul-retreats', lang);
+const to = (p: string) => href(localize(p, lang));
+const from = `$${rooms.rooms[0].priceUsd.toLocaleString('en-US')} USD`;
+
+const t = es
+  ? {
+      title: 'MexiSoul Retreats ahora es MexiSol World | Jalisco',
+      description: 'MexiSoul Retreats ahora es MexiSol World. Los mismos guías, Humberto y Krista, y la misma tierra: Finca El Péndulo, Jalisco. Fechas, precios y cómo reservar.',
+      crumb: 'MexiSoul Retreats',
+      eyebrow: 'Antes MexiSoul Retreats',
+      h1: 'MexiSoul Retreats ahora es MexiSol World',
+      lead: 'Si nos buscas con el nombre de MexiSoul Retreats, llegaste al lugar correcto. Hoy nos llamamos MexiSol World. Las ceremonias siguen en la Choza Osho de Finca El Péndulo, con Humberto, Krista y Marina.',
+      cta1: 'Ver próximos retiros', cta2: 'Agenda una llamada',
+      alt: 'Vista aérea del lago de Finca El Péndulo, en Jalisco',
+      sameH: 'Lo que sigue igual',
+      same: [
+        ['El lugar', 'Finca El Péndulo, en Tepatitlán de Morelos, Jalisco, a una hora del aeropuerto de Guadalajara.'],
+        ['Los guías', 'Humberto Alcalá guía las ceremonias de ayahuasca. Krista guía las de psilocibina. Marina, fundadora de la Finca, recibe a cada grupo.'],
+        ['La semana', 'Retiros de siete días y seis noches, todo incluido, con grupos de hasta 15 personas.'],
+        ['El cuidado', 'Una llamada y una revisión de salud y medicamentos antes de confirmar cualquier lugar.'],
+      ],
+      newH: 'Lo que es nuevo',
+      newP: [
+        'MexiSol World es el nombre con el que trabajamos ahora. Reúne a Humberto, Krista, Marina y al equipo de Finca El Péndulo en un solo proyecto.',
+        'El corazón sigue en México, pero ahora también viajamos: retiros de plantas maestras en Perú, India, Estados Unidos y Europa, además de música, festivales y encuentros en la Finca.',
+      ],
+      links: [['Retiro de ayahuasca', '/ayahuasca-retreat'], ['Retiro de psilocibina', '/psilocybin-retreat'], ['Retiros internacionales', '/international-retreats'], ['Nuestra historia y equipo', '/about'], ['Lee la carta de bienvenida', '/blog/a-new-chapter-welcome-to-mexisol-world']],
+      linksH: 'Sigue por aquí',
+      faqEyebrow: 'Preguntas frecuentes', faqH: 'MexiSoul Retreats y MexiSol World',
+      faq: [
+        { q: '¿MexiSoul Retreats y MexiSol World son lo mismo?', a: 'Somos el mismo equipo y la misma tierra. Quienes guiaban los retiros de MexiSoul Retreats en Finca El Péndulo, Humberto, Krista y Marina, hoy trabajan como MexiSol World.' },
+        { q: '¿Dónde son los retiros ahora?', a: 'En el mismo lugar: Finca El Péndulo, en Tepatitlán de Morelos, Jalisco, México. También organizamos retiros internacionales en Perú, India, Estados Unidos y Europa.' },
+        { q: 'Ya estuve en un retiro de MexiSoul. ¿Puedo volver?', a: 'Claro. Muchas de las personas que llegan a MexiSol World ya se sentaron con nosotros en la Choza Osho. Escríbenos por WhatsApp o agenda una llamada y vemos fechas contigo.' },
+        { q: '¿Las reseñas de MexiSoul Retreats son de ustedes?', a: 'Sí. Las reseñas en Retreat Guru y BookRetreats las escribieron personas que vinieron a retiros en Finca El Péndulo con este equipo, cuando nos conocían como MexiSoul Retreats.' },
+        { q: '¿Cómo reservo un retiro?', a: `En mexisol.world. Elige una fecha en el calendario y agenda una llamada. Los retiros de siete días cuestan desde ${from} por persona, todo incluido.` },
+      ],
+      wa: 'Escríbenos por WhatsApp',
+    }
+  : {
+      title: 'MexiSoul Retreats Is Now MexiSol World | Jalisco, Mexico',
+      description: 'MexiSoul Retreats is now MexiSol World. The same guides, Humberto and Krista, and the same land: Finca El Péndulo in Jalisco, Mexico. Dates, prices and how to book.',
+      crumb: 'MexiSoul Retreats',
+      eyebrow: 'Formerly MexiSoul Retreats',
+      h1: 'MexiSoul Retreats is now MexiSol World',
+      lead: 'If you are looking for MexiSoul Retreats, you are in the right place. We are called MexiSol World now. The ceremonies are still held in the Osho Hut at Finca El Péndulo, with Humberto, Krista and Marina.',
+      cta1: 'See upcoming retreats', cta2: 'Book a call',
+      alt: 'Aerial view of the lake at Finca El Péndulo, Jalisco',
+      sameH: 'What stays the same',
+      same: [
+        ['The place', 'Finca El Péndulo in Tepatitlán de Morelos, Jalisco, an hour from Guadalajara airport.'],
+        ['The guides', 'Humberto Alcalá leads the ayahuasca ceremonies. Krista leads the psilocybin ceremonies. Marina, founder of the Finca, hosts every group.'],
+        ['The week', 'Seven-day, six-night retreats, all-inclusive, with groups of up to 15 guests.'],
+        ['The care', 'A call and a review of your health and medications before any place is confirmed.'],
+      ],
+      newH: 'What is new',
+      newP: [
+        'MexiSol World is the name we work under now. It brings Humberto, Krista, Marina and the team at Finca El Péndulo together in one project.',
+        'Our hearts are still in Mexico, but now we also travel: master plant retreats in Perú, India, the United States and Europe, along with music, festivals and gatherings at the Finca.',
+      ],
+      links: [['Ayahuasca retreat', '/ayahuasca-retreat'], ['Psilocybin retreat', '/psilocybin-retreat'], ['International retreats', '/international-retreats'], ['Our story and team', '/about'], ['Read the welcome letter', '/blog/a-new-chapter-welcome-to-mexisol-world']],
+      linksH: 'Where to go next',
+      faqEyebrow: 'Questions people ask', faqH: 'MexiSoul Retreats and MexiSol World',
+      faq: [
+        { q: 'Are MexiSoul Retreats and MexiSol World the same?', a: 'We are the same team on the same land. The people who led the MexiSoul Retreats ceremonies at Finca El Péndulo, Humberto, Krista and Marina, now work as MexiSol World.' },
+        { q: 'Where are the retreats held now?', a: 'In the same place: Finca El Péndulo in Tepatitlán de Morelos, Jalisco, Mexico. We also organize international retreats in Perú, India, the United States and Europe.' },
+        { q: 'I came to a MexiSoul retreat. Can I come back?', a: 'Of course. Many of the people who come to MexiSol World first sat with us in the Osho Hut. Message us on WhatsApp or book a call and we will look at dates with you.' },
+        { q: 'Are the MexiSoul Retreats reviews about you?', a: 'Yes. The reviews on Retreat Guru and BookRetreats were written by guests who came to retreats at Finca El Péndulo with this team, when we were known as MexiSoul Retreats.' },
+        { q: 'How do I book a retreat?', a: `At mexisol.world. Pick a date in the calendar and book a call. Seven-day retreats start at ${from} per person, all-inclusive.` },
+      ],
+      wa: 'Message us on WhatsApp',
+    };
+
+const esPost = '/es/blog/un-nuevo-capitulo-bienvenidos-a-mexisol-world';
+const linkHref = (p: string) => (es && p.startsWith('/blog/') ? href(esPost) : to(p));
+const schema = [
+  faqPage(t.faq),
+  { '@type': 'WebPage', '@id': `${site.url}${path}#page`, name: t.h1, description: t.description, about: { '@id': `${site.url}/#organization` }, inLanguage: lang, mentions: [person('humberto'), person('krista'), person('marina')], significantLink: [listings.retreatGuru] },
+];
+---
+<BaseLayout title={t.title} description={t.description} path={path} lang={lang} current="about" ogImage="about" breadcrumbs={[{ name: t.crumb, path }]} schema={schema}>
+  <section class="section">
+    <div class="wrap grid" style="align-items:center">
+      <div class="stack" style="--stack:var(--space-5)">
+        <p class="label">{t.eyebrow}</p>
+        <h1 class="t-headline">{t.h1}</h1>
+        <p class="t-lead">{t.lead}</p>
+        <div class="cluster">
+          <Button href={to('/upcoming-retreats')} variant="primary">{t.cta1}</Button>
+          <Button href={to('/book-a-call')} data-track="book_call">{t.cta2}</Button>
+        </div>
+      </div>
+      <Photo name="aerial-lake-avalon" alt={t.alt} sizes="(max-width: 760px) 100vw, 50vw" widths={[480, 800, 1200]} priority class="ratio-4-3" />
+    </div>
+  </section>
+
+  <section class="section section--top-rule">
+    <div class="wrap grid">
+      <div>
+        <h2 class="t-heading" style="margin-bottom:var(--space-6)">{t.sameH}</h2>
+        <dl class="rule-list">
+          {t.same.map(([k, v]) => <div><dt class="t-title" style="margin-bottom:var(--space-2)">{k}</dt><dd class="muted" style="margin:0">{v}</dd></div>)}
+        </dl>
+      </div>
+      <div class="stack" style="--stack:var(--space-4)">
+        <h2 class="t-heading" style="margin-bottom:var(--space-2)">{t.newH}</h2>
+        {t.newP.map((p) => <p class="muted">{p}</p>)}
+        <h3 class="t-title" style="margin-top:var(--space-7)">{t.linksH}</h3>
+        <ul class="rule-list rule-list--soft">
+          {t.links.map(([label, p]) => <li><a href={linkHref(p)}>{label}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <Reviews limit={3} />
+
+  <section class="section faq">
+    <div class="measure">
+      <p class="label center" style="margin-bottom:var(--space-5)">{t.faqEyebrow}</p>
+      <h2 class="t-heading center" style="margin-bottom:var(--space-7)">{t.faqH}</h2>
+      {t.faq.map((f) => (
+        <details open>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+      <p class="center" style="margin-top:var(--space-7)"><a href={whatsappUrl} class="tap-link" data-track="whatsapp">{t.wa}</a></p>
+    </div>
+  </section>
+</BaseLayout>

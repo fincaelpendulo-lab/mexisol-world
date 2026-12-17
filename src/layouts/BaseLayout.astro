@@ -11,6 +11,7 @@ import NewsletterBanner from '../components/NewsletterBanner.astro';
 import site from '../data/site.json';
 import { absolute, whatsappUrl } from '../lib/url';
 import { counterparts, ui, type Lang } from '../lib/i18n';
+import { organization } from '../lib/schema';
 
 interface Crumb { name: string; path: string; }
 interface Props {
@@ -43,22 +44,12 @@ const ogUrl = `${site.url}/og/${ogImage}.jpg`;
 // The GitHub Pages copy (served under /mexisol-world) stays hidden so it never competes with mexisol.world.
 const hideFromSearch = noindex || !site.launched || import.meta.env.BASE_URL.replace(/\/$/, '') !== '';
 
-const organization = {
-  '@type': 'Organization',
-  '@id': `${site.url}/#organization`,
-  name: site.name,
-  url: `${site.url}/`,
-  logo: `${site.url}/icons/icon-512.png`,
-  email: site.email,
-  telephone: site.whatsapp.display.replace(/\s/g, ''),
-  sameAs: [site.instagram, site.youtube.channel],
-};
 // Tells Google the site's name, so results show "MexiSol World" instead of the bare domain.
 const website = {
   '@type': 'WebSite',
   '@id': `${site.url}/#website`,
   name: site.name,
-  alternateName: ['MexiSol', 'mexisol.world'],
+  alternateName: ['MexiSol', 'mexisol.world', 'MexiSoul Retreats'],
   url: `${site.url}/`,
   inLanguage: ['en', 'es'],
   publisher: { '@id': `${site.url}/#organization` },

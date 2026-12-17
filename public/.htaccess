@@ -26,6 +26,17 @@ ErrorDocument 404 /404.html
   # The women's retreat is held in Spanish; its page only exists in Spanish.
   RewriteRule ^womens-retreat/?$ /es/retiro-de-mujeres [R=301,L]
 
+  # The earlier name: any spelling lands on the page that explains the change.
+  RewriteRule ^(mexisoul|mexisoulretreats|mexi-soul|mexisoul-retreat)/?$ /mexisoul-retreats [R=301,L]
+
+  # A WordPress site lived on this domain until 2022. Its pages are gone for good: answer 410 so
+  # search engines drop them quickly, and send its retreats page to the calendar.
+  RewriteRule ^retiros/?$ /es/proximos-retiros [R=301,L]
+  RewriteRule ^(1-3|category|tag|author|wp-content|wp-includes|wp-admin|wp-json|feed|comments)(/.*)?$ - [G,L]
+  RewriteRule ^(wp-login\.php|xmlrpc\.php|consectetur-.*)$ - [G,L]
+  RewriteCond %{QUERY_STRING} (^|&)(p|page_id|cat)=\d+ [NC]
+  RewriteRule ^$ - [G,L]
+
   # /sitemap.xml serves the sitemap index (the name most tools expect).
   RewriteRule ^sitemap\.xml$ /sitemap-index.xml [L]
 

@@ -13,6 +13,9 @@ import Reviews from './Reviews.astro';
 import BookingWidget from './BookingWidget.astro';
 import { pageLang, localize } from '../lib/i18n';
 import { tr } from '../lib/retreats';
+import site from '../data/site.json';
+import { event, fincaLocation, person } from '../lib/schema';
+import { absolute } from '../lib/url';
 
 interface Img { name: string; alt: string; position?: string; }
 interface Props {
@@ -39,10 +42,71 @@ const t = lang === 'es'
   ? { eyebrow: 'Finca El Péndulo · 7 días, 6 noches', seeDates: 'Ver fechas', expect: 'Qué esperar', medicine: 'La medicina', included: 'Qué incluye', week: 'La semana', weekH: 'Siete días en la Finca', day: 'Día', schedule: 'El programa se ajusta al grupo. Cada ceremonia es opcional.', dates: `Fechas ${retreats.year}`, book: 'Reservar', talk: 'Habla con nosotros primero', about: 'sobre', perPerson: 'por persona', rooms: 'Ver las habitaciones', ready: '¿Hablamos?', call: 'Empieza con una llamada', callP: 'Elige día y hora en el calendario. Revisamos tu salud, tus medicamentos y lo que esperas del retiro. Nada se confirma antes de eso.', register: '¿Prefieres escribirnos primero? Regístrate', prepare: 'Cómo prepararte' }
   : { eyebrow: 'Finca El Péndulo · 7 days, 6 nights', seeDates: 'See dates', expect: 'What to expect', medicine: 'The medicine', included: "What's included", week: 'The week', weekH: 'Seven days at the Finca', day: 'Day', schedule: 'The schedule moves with the group. Every ceremony is optional.', dates: `${retreats.year} dates`, book: 'Book', talk: 'Talk to us first', about: 'about', perPerson: 'per person', rooms: 'See the rooms', ready: 'Ready to talk?', call: 'Start with a call', callP: 'Pick a day and time in the calendar. We go over your health, your medications and what you are hoping for. Nothing is confirmed until then.', register: 'Prefer to write first? Register', prepare: 'How to prepare' };
 const roomName: Record<string, string> = { dorm: 'Dormitorio compartido', 'semi-private': 'Villa semiprivada', private: 'Habitación privada', deluxe: 'Habitación deluxe' };
+const es = lang === 'es';
+const today = new Date().toISOString().slice(0, 10);
+const next = dates.filter((r) => r.end >= today);
+const guideKey = p.medicine === 'ayahuasca' ? 'humberto' : 'krista';
+const pagePath = localize(p.medicine === 'ayahuasca' ? '/ayahuasca-retreat' : '/psilocybin-retreat', lang);
+// The facts a person (or an AI assistant) needs to compare this retreat, in one place.
+const facts: [string, string][] = es
+  ? [
+      ['Lugar', `Finca El Péndulo, ${site.address.locality}, Jalisco, México`],
+      ['Duración', '7 días, 6 noches, todo incluido'],
+      ['Ceremonias', p.included[0]],
+      ['Guía', `${p.guide.name}, con músicos y servidores en cada ceremonia`],
+      ['Grupo', 'Hasta 15 personas'],
+      ['Precio', `Desde ${usd(rooms.rooms[0].priceUsd)} hasta ${usd(rooms.rooms[rooms.rooms.length - 1].priceUsd)} por persona, según la habitación`],
+      ['Aeropuerto', `Guadalajara (GDL), a una hora. Traslado desde $${rooms.airportPickup.oneWayUsd} USD`],
+      ['Idiomas', 'Español e inglés'],
+      ['Antes de confirmar', 'Llamada y revisión de salud y medicamentos'],
+      ...(next[0] ? [['Próxima fecha', dateRange(next[0].start, next[0].end, false, lang)] as [string, string]] : []),
+    ]
+  : [
+      ['Where', `Finca El Péndulo, ${site.address.locality}, Jalisco, Mexico`],
+      ['Length', '7 days, 6 nights, all-inclusive'],
+      ['Ceremonies', p.included[0]],
+      ['Guide', `${p.guide.name}, with musicians and servers in every ceremony`],
+      ['Group size', 'Up to 15 guests'],
+      ['Price', `From ${usd(rooms.rooms[0].priceUsd)} to ${usd(rooms.rooms[rooms.rooms.length - 1].priceUsd)} per person, depending on the room`],
+      ['Airport', `Guadalajara (GDL), one hour away. Pickup from $${rooms.airportPickup.oneWayUsd} USD`],
+      ['Languages', 'English and Spanish'],
+      ['Before you are confirmed', 'A call and a review of your health and medications'],
+      ...(next[0] ? [['Next date', dateRange(next[0].start, next[0].end, false, lang)] as [string, string]] : []),
+    ];
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    person(guideKey),
+    ...next.map((r) => ({
+      ...event({
+        name: `${tr(r.title, lang)} ${es ? 'en' : 'at'} Finca El Péndulo, ${dateRange(r.start, r.end, false, lang)}${es ? ' de' : ','} ${r.start.slice(0, 4)}`,
+        start: r.start,
+        end: r.end,
+        description: p.heroText,
+        url: absolute(pagePath),
+        location: fincaLocation,
+        prices: rooms.rooms.map((room) => ({ name: es ? roomName[room.id] ?? room.name : room.name, priceUsd: room.priceUsd })),
+        bookingUrl: r.bookingUrl || undefined,
+      }),
+      performer: { '@id': `${site.url}/about#${guideKey}` },
+      inLanguage: ['en', 'es'],
+      maximumAttendeeCapacity: 15,
+    })),
+  ],
+}).replace(/</g, '\\u003c');
 ---
 <HeroSplit image={p.hero.name} imageAlt={p.hero.alt} eyebrow={t.eyebrow} title={p.title} cta={{ label: t.seeDates, href: '#dates' }} images={p.heroThumbs}>{p.heroText}</HeroSplit>
 
 <SectionIntro eyebrow={t.expect}>{p.intro}</SectionIntro>
+
+<section class="section facts" style="padding-top:0" aria-labelledby="facts-title">
+  <div class="wrap">
+    <h2 id="facts-title" class="label" style="margin-bottom:var(--space-5)">{es ? 'El retiro en breve' : 'The retreat at a glance'}</h2>
+    <dl class="facts__list">
+      {facts.map(([k, v]) => <div><dt class="t-caption muted">{k}</dt><dd>{v}</dd></div>)}
+    </dl>
+  </div>
+</section>
 
 <section class="section" style="padding-top:0">
   <div class="wrap grid">
@@ -132,6 +196,10 @@ const roomName: Record<string, string> = { dorm: 'Dormitorio compartido', 'semi-
 </section>
 
 <style is:global>
+  .facts__list { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 0 var(--space-7); border-top: 1px solid var(--ink); }
+  .facts__list > div { padding: var(--space-4) 0; border-bottom: 1px solid var(--hairline); }
+  .facts__list dt { text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: var(--space-1); }
+  .facts__list dd { margin: 0; }
   .days, .date-cards { list-style: none; margin: 0; padding: 0; }
   .deep .days .label { color: var(--brand-ochre); }
   .date-cards .date-card { height: 100%; }
@@ -141,3 +209,5 @@ const roomName: Record<string, string> = { dorm: 'Dormitorio compartido', 'semi-
   .retreat-booking { max-width: 900px; }
   .retreat-booking__more { margin-top: var(--space-6); }
 </style>
+
+<script type="application/ld+json" set:html={jsonLd} />
