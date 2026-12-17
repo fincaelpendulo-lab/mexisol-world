@@ -47,6 +47,7 @@ export const GET: APIRoute = async () => {
     `- [Medical screening](${absolute('/medical')}): health conditions and medications reviewed before every retreat`,
     `- [Prepare and travel](${absolute('/prepare')}): diet, packing, getting there from Guadalajara`,
     `- [About: story and team](${absolute('/about')})`,
+    `- [Guest testimonials: videos and reviews](${absolute('/testimonials')})`,
     `- [MexiSoul Retreats is now MexiSol World](${absolute('/mexisoul-retreats')})`,
     `- [Sitio en español](${absolute('/es')})`,
     '',

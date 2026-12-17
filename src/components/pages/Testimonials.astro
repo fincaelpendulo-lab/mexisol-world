@@ -1,0 +1,341 @@
+---
+// Guest testimonials: video stories from the MexiSol World YouTube channel, written reviews from
+// Retreat Guru, BookRetreats and Google, and photos from past retreats. English and Spanish.
+// Videos come from src/data/testimonial-videos.json (refresh with scripts/testimonial-videos.mjs).
+// Reviews are excerpts in the guest's own words, first names only, linked to where they were posted.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../Button.astro';
+import Photo from '../Photo.astro';
+import videos from '../../data/testimonial-videos.json';
+import site from '../../data/site.json';
+import { href, absolute } from '../../lib/url';
+import { localize, type Lang } from '../../lib/i18n';
+import { listings } from '../../lib/schema';
+
+interface Props { lang?: Lang; }
+const { lang = 'en' } = Astro.props;
+const es = lang === 'es';
+const path = localize('/testimonials', lang);
+const to = (p: string) => href(localize(p, lang));
+
+const GURU = `${listings.retreatGuru}#reviews`;
+const BOOK = 'https://bookretreats.com/r/7-day-ayahuasca-retreat-at-an-authentic-finca-in-mexico-69537';
+const GOOGLE = 'https://www.google.com/maps/place/Mexisoul+Retreats/@20.8552318,-102.8344057,17z/data=!4m8!3m7!1s0x8428d9ab946c60b9:0x24afa6cee4848ff1';
+const sourceUrl: Record<string, string> = { 'Retreat Guru': GURU, BookRetreats: BOOK, Google: GOOGLE };
+
+interface Review { text: string; name: string; source: string; date: string; title?: string; lang?: 'es'; }
+const lead: Review[] = [
+  { text: 'This was the first time in my life I felt like I had a family who loved and understands me. The sense of community brought me a lot of joy.', name: 'Kristen', source: 'BookRetreats', date: 'December 2024' },
+  { text: 'From the moment you arrive at the finca, you are welcomed into a community that genuinely honors the sacredness of plant medicine work.', name: 'David', source: 'Retreat Guru', date: 'August 2025' },
+  { text: 'I went for a life reset, I absolutely got that.', name: 'Jack', source: 'Retreat Guru', date: 'August 2026' },
+];
+const reviewsA: Review[] = [
+  { title: 'A place out of time, a true gift for the soul', text: 'This was my second retreat at Mexisoul, and the experience was just as incredible as the first one. Everything was absolutely perfect: the warm welcome, the magical setting surrounded by animals, the kindness and genuine care of the entire team. The ceremonies were beautiful, the music deeply inspiring, and Humberto is an extraordinary shaman, full of presence and rare wisdom.', name: 'Gladys', source: 'Retreat Guru', date: 'October 2025' },
+  { title: 'Pure love', text: 'This was my first plant medicine experience and I felt loved, safe and protected through every second of it. Each moment felt thoughtfully curated and every single staff member and volunteer showed love and compassion at every opportunity. The Shaman and the music during ceremonies are indescribable.', name: 'Rebekah', source: 'Retreat Guru', date: 'August 2024' },
+  { text: 'The whole week was amazing - not easy but amazing. There is a magic to this retreat center, from the stunning setting to the incredible warmth and love that comes from all involved. The ceremonies were all remarkable, with Humberto, the shaman, offering profound teachings as well as overseeing the ceremonies with tremendous ease and authority. The musicians accompanying the ceremonies were incredible.', name: 'Anthony', source: 'Retreat Guru', date: 'September 2025' },
+  { title: 'Transformational', text: 'This dive into Shipibo-Conibo spirituality was an immersive, multidimensional experience that truly engaged all of the senses. I have profound respect for Maestro Humberto and his skillful weaving of a beautiful and supportive container in which to participate in these beautiful ceremonies. His teachings will stay with me for a lifetime.', name: 'Donna', source: 'Retreat Guru', date: 'February 2026' },
+  { text: 'Humberto is masterful in the way he conducts ceremonies, and I felt safe and supported through the entire incredible experience. I will be back someday but in the meantime, I will be recommending to friends, family, and anyone who needs to touch on those deep parts of themselves.', name: 'Noella', source: 'BookRetreats', date: 'March 2024' },
+  { title: 'Safe, supportive retreat experience', text: 'I felt very safe at this retreat center which is just an hour ride from Guadalajara (they provide private transport), felt supported by the knowledgeable staff and Shaman, loved the intimacy of the small group, and loved the land and retreat center itself.', name: 'A physician', source: 'Retreat Guru', date: 'October 2024' },
+];
+const reviewsB: Review[] = [
+  { title: 'A little piece of heaven in Mexico', text: "It is a place filled with loving people, a very beautiful setting, gorgeous well cared for horses, donkeys, cats, and two beautiful black wolves, in a large secure area, where they are living their best lives. The ceremonies are highly supportive, and in the absolute most beautiful ceremony space I've ever seen. The musicians were wonderful. Also the food is fantastic.", name: 'Joanne', source: 'Retreat Guru', date: 'October 2026' },
+  { title: 'Surprising to the upside in every way!', text: 'The Finca was beautiful, rustic and magical. I loved waking up to the birds singing outside my window and being around all the horses, donkeys, wolves, dogs and cats. The food was amazing! Lovingly prepared every meal. The different types of ceremonies were fascinating to be a part of.', name: 'Derek', source: 'Retreat Guru', date: 'July 2024' },
+  { text: "I've had the absolute honor of attending 3 retreats with Mexisoul so far and it's now become an integral piece of my healing journey each year. From the beautiful serene Finca setting to the amazing supportive staff, to the plant medicine ceremonies, along with the healthy-delicious food, but most importantly - the community this place brings together… each retreat here is unlike any other.", name: 'Harley', source: 'BookRetreats', date: 'March 2025' },
+  { title: "I'll be back!!", text: 'From the pickup at Guadalajara Airport to the accommodations, the food & drinks and the entire facilities were excellent and more than my expectations. The quality of the medicine offered, the Shaman, the musicians and the many supportive staff members was extraordinary.', name: 'A guest', source: 'Retreat Guru', date: 'February 2025' },
+  { title: 'Amazing!', text: 'There are so many experienced people that are constantly looking after you and provide you with everything you could possibly need. The Finca is an absolute dream! I have been to several ceremonies throughout Mexico and this is the best experience by far!', name: 'Blain', source: 'Retreat Guru', date: 'July 2025' },
+  { text: 'From the moment I arrived, I felt warmly welcomed and completely safe. Each day was beautifully structured, with impactful rituals that guided us through deep personal growth and self-discovery.', name: 'Eoin', source: 'BookRetreats', date: 'November 2024' },
+  { title: 'Mexi Soul Magic', text: "The food was fantastic, and within a week there, we all fell in love with strangers. I've never felt more supported. The horses and the donkeys on the property were pure magic, as were the 2 beautiful wolves.", name: 'Joanne', source: 'Retreat Guru', date: 'February 2026' },
+];
+const google: Review[] = [
+  { text: 'Fue una experiencia maravillosa y pienso repetirla. Los animales eran fantásticos, el personal muy atento y los jardines preciosos. La comida estaba excelente y todos los participantes eran personas muy cariñosas.', name: 'Paula', source: 'Google', date: 'September 2026', lang: 'es' },
+  { text: 'Me encantó el retiro; me sentí muy bien atendida todo el tiempo. El lugar y la gente son preciosos. Era mi segunda vez allí y volvería sin dudarlo.', name: 'Jessica', source: 'Google', date: 'July 2026', lang: 'es' },
+  { text: 'Todo el personal es increíblemente cariñoso y me apoya durante todo el proceso. El espacio donde se celebran las ceremonias es sagrado y sumamente hermoso.', name: 'Joanne', source: 'Google', date: 'March 2026', lang: 'es' },
+];
+
+const months: Record<string, string> = { January: 'enero', February: 'febrero', March: 'marzo', April: 'abril', May: 'mayo', June: 'junio', July: 'julio', August: 'agosto', September: 'septiembre', October: 'octubre', November: 'noviembre', December: 'diciembre' };
+const when = (d: string) => (es ? d.replace(/^(\w+) (\d+)$/, (_, m, y) => `${months[m] ?? m} de ${y}`) : d);
+const who = (n: string) => (es ? n.replace('A physician', 'Profesional de la medicina').replace('A guest', 'Huésped') : n);
+const mins = (s: number) => `${Math.max(1, Math.round(s / 60))} min`;
+
+const featured = videos.find((v) => v.id === 'CwO3_MvRPe0') ?? videos[0];
+const rest = videos.filter((v) => v.id !== featured.id);
+const aya = rest.filter((v) => v.kind === 'ayahuasca');
+const psi = rest.filter((v) => v.kind === 'psilocybin');
+const more = rest.filter((v) => v.kind === 'guests');
+
+const t = es
+  ? {
+      title: 'Testimonios de retiros de ayahuasca y psilocibina | MexiSol World',
+      description: `Testimonios en video y reseñas de quienes vinieron a nuestros retiros de ayahuasca y psilocibina en Finca El Péndulo, Jalisco. ${videos.length} videos y reseñas verificables.`,
+      crumb: 'Testimonios', eyebrow: 'Testimonios',
+      h1: 'En sus palabras',
+      lead: 'Lo que cuentan quienes se sentaron con nosotros en la Choza Osho: videos grabados en la Finca al terminar la semana y reseñas que dejaron por su cuenta.',
+      stats: [['5.0', '55 reseñas en BookRetreats'], ['4.92', '181 reseñas en Retreat Guru'], [String(videos.length), 'testimonios en video']],
+      formerly: 'Las reseñas y los videos son de cuando nos conocían como',
+      heroAlt: 'El grupo completo de un retiro, de noche, frente a las luces del jardín',
+      watchEyebrow: 'Mira primero', watchH: 'Nuestros huéspedes describen la semana',
+      inEnglish: 'Los videos y la mayoría de las reseñas están en inglés, tal como los dejaron.',
+      ayaEyebrow: 'Retiro de ayahuasca', ayaH: 'Historias del retiro de ayahuasca', ayaLink: 'Conoce el retiro de ayahuasca',
+      psiEyebrow: 'Retiro de psilocibina', psiH: 'Historias del retiro de psilocibina', psiLink: 'Conoce el retiro de psilocibina',
+      moreEyebrow: 'Más voces', moreH: 'El grupo, la primera vez y quien regresa',
+      writtenEyebrow: 'Reseñas escritas', writtenH: 'La ceremonia, la música y Humberto',
+      placeEyebrow: 'Reseñas escritas', placeH: 'La Finca, los animales y la comida',
+      googleH: 'Reseñas en Google', googleNote: 'Texto en español según la traducción de Google.',
+      play: 'Reproducir', readAll: 'Lee todas las reseñas en',
+      ctaEyebrow: 'Tu turno', ctaH: '¿Quieres vivirlo en persona?', ctaP: 'Elige una fecha o agenda una llamada. Hablamos de tu salud, tus preguntas y lo que esperas del retiro.',
+      cta1: 'Ver próximos retiros', cta2: 'Agenda una llamada', channel: 'Ver el canal de YouTube',
+      alts: {
+        cacao: 'Círculo de cacao al atardecer, con velas y flores al centro', palapa: 'Tres huéspedes conversando sentados bajo la palapa', sharing: 'Huéspedes compartiendo cacao en la ceremonia',
+        drums: 'Tres huéspedes con tambores al atardecer, frente al campo de agave', mandala: 'Mandala de pétalos y velas en el piso de la Choza Osho', smudge: 'Limpia con copal antes del temazcal', pour: 'Sirviendo cacao en jarros de barro',
+      },
+    }
+  : {
+      title: 'Ayahuasca and Psilocybin Retreat Reviews and Testimonials | MexiSol World',
+      description: `Video testimonials and written reviews from guests of our ayahuasca and psilocybin retreats at Finca El Péndulo, Jalisco, Mexico. ${videos.length} videos and verifiable reviews.`,
+      crumb: 'Testimonials', eyebrow: 'Guest stories',
+      h1: 'In their words',
+      lead: 'What people say after sitting with us in the Osho Hut: videos filmed at the Finca at the end of the week, and reviews they wrote on their own.',
+      stats: [['5.0', '55 reviews on BookRetreats'], ['4.92', '181 reviews on Retreat Guru'], [String(videos.length), 'video testimonials']],
+      formerly: 'The reviews and videos are from when we were known as',
+      heroAlt: 'The whole group of a retreat at night, in front of the garden lights',
+      watchEyebrow: 'Start here', watchH: 'Our guests describe the week',
+      inEnglish: '',
+      ayaEyebrow: 'Ayahuasca retreat', ayaH: 'Stories from the ayahuasca retreat', ayaLink: 'See the ayahuasca retreat',
+      psiEyebrow: 'Psilocybin retreat', psiH: 'Stories from the psilocybin retreat', psiLink: 'See the psilocybin retreat',
+      moreEyebrow: 'More voices', moreH: 'The group, the first time and coming back',
+      writtenEyebrow: 'Written reviews', writtenH: 'The ceremony, the music and Humberto',
+      placeEyebrow: 'Written reviews', placeH: 'The Finca, the animals and the food',
+      googleH: 'Reviews on Google', googleNote: 'Shown in Spanish, as translated by Google.',
+      play: 'Play', readAll: 'Read every review on',
+      ctaEyebrow: 'Your turn', ctaH: 'Want to experience it in person?', ctaP: 'Pick a date or book a call. We talk about your health, your questions and what you are hoping for.',
+      cta1: 'See upcoming retreats', cta2: 'Book a call', channel: 'See the YouTube channel',
+      alts: {
+        cacao: 'A cacao circle at sunset, with candles and flowers in the centre', palapa: 'Three guests talking, seated under the palapa', sharing: 'Guests sharing cacao during the ceremony',
+        drums: 'Three guests with drums at sunset, facing the agave field', mandala: 'A mandala of petals and candles on the floor of the Osho Hut', smudge: 'Smudging with copal before the temazcal', pour: 'Pouring cacao into clay cups',
+      },
+    };
+
+const schema = [
+  { '@type': 'CollectionPage', '@id': `${absolute(path)}#page`, name: t.h1, description: t.description, inLanguage: lang, about: { '@id': `${site.url}/#organization` } },
+  ...videos.map((v) => ({
+    '@type': 'VideoObject',
+    name: v.title,
+    description: `${v.title}. A guest of MexiSol World talks about their retreat at Finca El Péndulo, Jalisco, Mexico.`,
+    thumbnailUrl: [`https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`, `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`],
+    ...(v.date ? { uploadDate: `${v.date}T12:00:00-06:00` } : {}),
+    ...(v.seconds ? { duration: `PT${Math.floor(v.seconds / 60)}M${v.seconds % 60}S` } : {}),
+    embedUrl: `https://www.youtube.com/embed/${v.id}`,
+    contentUrl: `https://www.youtube.com/watch?v=${v.id}`,
+    inLanguage: 'en',
+    publisher: { '@id': `${site.url}/#organization` },
+  })),
+];
+---
+<BaseLayout title={t.title} description={t.description} path={path} lang={lang} current="about" ogImage="about" breadcrumbs={[{ name: t.crumb, path }]} schema={schema}>
+  <section class="section testi-hero">
+    <div class="wrap grid" style="align-items:center">
+      <div class="stack" style="--stack:var(--space-5)">
+        <p class="label">{t.eyebrow}</p>
+        <h1 class="t-display">{t.h1}</h1>
+        <p class="t-lead">{t.lead}</p>
+        <dl class="testi-stats">
+          {t.stats.map(([n, label], i) => (
+            <div><dt class="t-headline">{n}</dt><dd class="t-caption muted">{i === 0 ? <a href={BOOK}>{label}</a> : i === 1 ? <a href={GURU}>{label}</a> : <a href="https://www.youtube.com/@mexisolworld" data-track="outbound">{label}</a>}</dd></div>
+          ))}
+        </dl>
+        <p class="t-caption muted">{t.formerly} <a href={to('/mexisoul-retreats')}>MexiSoul Retreats</a>. {t.inEnglish}</p>
+      </div>
+      <Photo name="testi-group-night-portrait" alt={t.heroAlt} sizes="(max-width: 760px) 100vw, 50vw" widths={[480, 800, 1200, 1600]} priority class="ratio-4-3" />
+    </div>
+  </section>
+
+  <section class="section deep">
+    <div class="wrap">
+      <p class="label" style="margin-bottom:var(--space-5)">{t.watchEyebrow}</p>
+      <h2 class="t-heading" style="margin-bottom:var(--space-7)">{t.watchH}</h2>
+      <a href={`https://www.youtube.com/watch?v=${featured.id}`} class="yt" data-youtube={featured.id} data-title={featured.title} aria-label={`${t.play}: ${featured.title}`}>
+        <Photo name={`yt-${featured.id}`} alt="" sizes="(max-width: 1200px) 100vw, 1200px" widths={[640, 960, 1280]} />
+        <span class="yt__play"><svg aria-hidden="true" width="88" height="88" viewBox="0 0 88 88" fill="none" stroke="#ffffff" stroke-width="1.5"><circle cx="44" cy="44" r="42"></circle><path d="M36 29v30l24-15z" fill="#ffffff"></path></svg></span>
+      </a>
+      <p class="t-title" style="margin-top:var(--space-5)">{featured.title}</p>
+    </div>
+  </section>
+
+  <section class="testi-band">
+    <Photo name="testi-cacao-circle-sunset" alt={t.alts.cacao} sizes="(max-width: 900px) 100vw, 55vw" widths={[640, 1000, 1400]} class="testi-band__photo" />
+    <figure class="testi-band__quote">
+      <blockquote class="t-heading">“{lead[0].text}”</blockquote>
+      <figcaption class="t-caption muted">{lead[0].name} · <a href={sourceUrl[lead[0].source]}>{lead[0].source}</a>, {when(lead[0].date)}</figcaption>
+    </figure>
+  </section>
+
+  <section class="section" id="ayahuasca">
+    <div class="wrap">
+      <p class="label" style="margin-bottom:var(--space-5)">{t.ayaEyebrow}</p>
+      <div class="split-head">
+        <h2 class="t-heading">{t.ayaH}</h2>
+        <a href={to('/ayahuasca-retreat')}>{t.ayaLink}</a>
+      </div>
+      <ul class="testi-videos">
+        {aya.map((v) => (
+          <li>
+            <a href={`https://www.youtube.com/watch?v=${v.id}`} class="yt" data-youtube={v.id} data-title={v.title} aria-label={`${t.play}: ${v.title}`}>
+              <Photo name={`yt-${v.id}`} alt="" sizes="(max-width: 760px) 100vw, 33vw" widths={[400, 640, 960]} />
+              <span class="yt__play testi-videos__play"><svg aria-hidden="true" width="56" height="56" viewBox="0 0 88 88" fill="none" stroke="#ffffff" stroke-width="2"><circle cx="44" cy="44" r="42"></circle><path d="M36 29v30l24-15z" fill="#ffffff"></path></svg></span>
+            </a>
+            <h3 class="t-title testi-videos__title">{v.title}</h3>
+            <p class="t-caption muted">{mins(v.seconds)}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--top-rule">
+    <div class="wrap">
+      <p class="label" style="margin-bottom:var(--space-5)">{t.writtenEyebrow}</p>
+      <h2 class="t-heading" style="margin-bottom:var(--space-7)">{t.writtenH}</h2>
+      <div class="testi-wall">
+        {reviewsA.slice(0, 2).map((r) => <figure class="card testi-card">{r.title && <p class="t-title">{r.title}</p>}<blockquote lang={es ? 'en' : undefined}>{r.text}</blockquote><figcaption class="t-caption muted">{who(r.name)} · <a href={sourceUrl[r.source]}>{r.source}</a>, {when(r.date)}</figcaption></figure>)}
+        <Photo name="testi-smudging-before-temazcal" alt={t.alts.smudge} sizes="(max-width: 760px) 100vw, 33vw" widths={[480, 800, 1000]} class="testi-wall__photo" />
+        {reviewsA.slice(2, 4).map((r) => <figure class="card testi-card">{r.title && <p class="t-title">{r.title}</p>}<blockquote lang={es ? 'en' : undefined}>{r.text}</blockquote><figcaption class="t-caption muted">{who(r.name)} · <a href={sourceUrl[r.source]}>{r.source}</a>, {when(r.date)}</figcaption></figure>)}
+        <Photo name="testi-flower-mandala-candles" alt={t.alts.mandala} sizes="(max-width: 760px) 100vw, 33vw" widths={[480, 800, 1000]} class="testi-wall__photo" />
+        {reviewsA.slice(4).map((r) => <figure class="card testi-card">{r.title && <p class="t-title">{r.title}</p>}<blockquote lang={es ? 'en' : undefined}>{r.text}</blockquote><figcaption class="t-caption muted">{who(r.name)} · <a href={sourceUrl[r.source]}>{r.source}</a>, {when(r.date)}</figcaption></figure>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="testi-band testi-band--reverse">
+    <Photo name="testi-drums-at-sunset" alt={t.alts.drums} sizes="(max-width: 900px) 100vw, 55vw" widths={[640, 1000, 1400]} class="testi-band__photo" />
+    <figure class="testi-band__quote">
+      <blockquote class="t-heading" lang={es ? 'en' : undefined}>“{lead[1].text}”</blockquote>
+      <figcaption class="t-caption muted">{lead[1].name} · <a href={sourceUrl[lead[1].source]}>{lead[1].source}</a>, {when(lead[1].date)}</figcaption>
+    </figure>
+  </section>
+
+  <section class="section" id="psilocybin">
+    <div class="wrap">
+      <p class="label" style="margin-bottom:var(--space-5)">{t.psiEyebrow}</p>
+      <div class="split-head">
+        <h2 class="t-heading">{t.psiH}</h2>
+        <a href={to('/psilocybin-retreat')}>{t.psiLink}</a>
+      </div>
+      <ul class="testi-videos">
+        {psi.map((v) => (
+          <li>
+            <a href={`https://www.youtube.com/watch?v=${v.id}`} class="yt" data-youtube={v.id} data-title={v.title} aria-label={`${t.play}: ${v.title}`}>
+              <Photo name={`yt-${v.id}`} alt="" sizes="(max-width: 760px) 100vw, 33vw" widths={[400, 640, 960]} />
+              <span class="yt__play testi-videos__play"><svg aria-hidden="true" width="56" height="56" viewBox="0 0 88 88" fill="none" stroke="#ffffff" stroke-width="2"><circle cx="44" cy="44" r="42"></circle><path d="M36 29v30l24-15z" fill="#ffffff"></path></svg></span>
+            </a>
+            <h3 class="t-title testi-videos__title">{v.title}</h3>
+            <p class="t-caption muted">{mins(v.seconds)}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <div class="photo-row" style="--min:220px;--h:420px">
+    <Photo name="testi-guests-under-palapa" alt={t.alts.palapa} sizes="(max-width: 760px) 100vw, 33vw" widths={[480, 800, 1000]} />
+    <Photo name="testi-sharing-cacao" alt={t.alts.sharing} sizes="(max-width: 760px) 100vw, 33vw" widths={[480, 800, 1000]} />
+    <Photo name="testi-pouring-cacao" alt={t.alts.pour} sizes="(max-width: 760px) 100vw, 33vw" widths={[480, 800, 1000]} />
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="label" style="margin-bottom:var(--space-5)">{t.placeEyebrow}</p>
+      <h2 class="t-heading" style="margin-bottom:var(--space-7)">{t.placeH}</h2>
+      <div class="testi-wall">
+        {reviewsB.map((r) => <figure class="card testi-card">{r.title && <p class="t-title">{r.title}</p>}<blockquote lang={es ? 'en' : undefined}>{r.text}</blockquote><figcaption class="t-caption muted">{who(r.name)} · <a href={sourceUrl[r.source]}>{r.source}</a>, {when(r.date)}</figcaption></figure>)}
+        <figure class="card deep testi-card testi-card--big">
+          <blockquote class="t-heading" lang={es ? 'en' : undefined}>“{lead[2].text}”</blockquote>
+          <figcaption class="t-caption">{lead[2].name} · <a href={sourceUrl[lead[2].source]}>{lead[2].source}</a>, {when(lead[2].date)}</figcaption>
+        </figure>
+      </div>
+      <p style="margin-top:var(--space-7)">{t.readAll} <a href={GURU}>Retreat Guru</a> · <a href={BOOK}>BookRetreats</a> · <a href={GOOGLE}>Google</a></p>
+    </div>
+  </section>
+
+  <section class="section section--top-rule">
+    <div class="wrap">
+      <div class="split-head">
+        <h2 class="t-heading">{t.googleH}</h2>
+        <p class="t-caption muted">{t.googleNote}</p>
+      </div>
+      <ul class="grid" style="--min:280px;--gap:var(--space-3);list-style:none;margin:0;padding:0">
+        {google.map((r) => <li><figure class="card testi-card" style="height:100%"><blockquote lang="es">{r.text}</blockquote><figcaption class="t-caption muted">{r.name} · <a href={GOOGLE}>Google</a>, {when(r.date)}</figcaption></figure></li>)}
+      </ul>
+    </div>
+  </section>
+
+  {more.length > 0 && (
+    <section class="section section--top-rule">
+      <div class="wrap">
+        <p class="label" style="margin-bottom:var(--space-5)">{t.moreEyebrow}</p>
+        <div class="split-head">
+          <h2 class="t-heading">{t.moreH}</h2>
+          <a href="https://www.youtube.com/@mexisolworld" data-track="outbound">{t.channel}</a>
+        </div>
+        <ul class="testi-videos">
+          {more.map((v) => (
+            <li>
+              <a href={`https://www.youtube.com/watch?v=${v.id}`} class="yt" data-youtube={v.id} data-title={v.title} aria-label={`${t.play}: ${v.title}`}>
+                <Photo name={`yt-${v.id}`} alt="" sizes="(max-width: 760px) 100vw, 33vw" widths={[400, 640, 960]} />
+                <span class="yt__play testi-videos__play"><svg aria-hidden="true" width="56" height="56" viewBox="0 0 88 88" fill="none" stroke="#ffffff" stroke-width="2"><circle cx="44" cy="44" r="42"></circle><path d="M36 29v30l24-15z" fill="#ffffff"></path></svg></span>
+              </a>
+              <h3 class="t-title testi-videos__title">{v.title}</h3>
+              <p class="t-caption muted">{mins(v.seconds)}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="section deep">
+    <div class="wrap grid" style="align-items:end">
+      <div>
+        <p class="label" style="margin-bottom:var(--space-5)">{t.ctaEyebrow}</p>
+        <h2 class="t-heading" style="margin-bottom:var(--space-5)">{t.ctaH}</h2>
+        <p>{t.ctaP}</p>
+      </div>
+      <div class="cluster">
+        <Button href={to('/upcoming-retreats')} variant="on-photo">{t.cta1}</Button>
+        <Button href={to('/book-a-call')} variant="on-photo" data-track="book_call">{t.cta2}</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  .testi-stats { display: flex; flex-wrap: wrap; gap: var(--space-5) var(--space-8); margin: var(--space-3) 0 0; }
+  .testi-stats dd { margin: 0; }
+  .testi-stats a { color: inherit; }
+
+  .testi-band { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: stretch; }
+  .testi-band--reverse { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+  .testi-band--reverse .testi-band__quote { order: -1; }
+  .testi-band > picture { display: block; min-height: 420px; }
+  .testi-band__photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .testi-band__quote { margin: 0; display: flex; flex-direction: column; justify-content: center; gap: var(--space-5); padding: var(--space-9) clamp(24px, 5vw, 72px); }
+  .testi-band__quote blockquote { margin: 0; }
+
+  .testi-videos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--space-8) var(--space-5); }
+  .testi-videos__title { margin: var(--space-4) 0 var(--space-1); font-size: 19px; }
+  .testi-videos__play svg { filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.4)); }
+
+  .testi-wall { columns: 3 300px; column-gap: var(--space-4); }
+  .testi-wall > * { break-inside: avoid; margin: 0 0 var(--space-4); }
+  .testi-wall > picture { display: block; }
+  .testi-wall__photo { width: 100%; height: auto; display: block; }
+  .testi-card blockquote { margin: 0; }
+  .testi-card--big { padding: var(--space-8) var(--space-6); }
+  .testi-card.deep a { color: var(--brand-ochre); }
+
+  @media (max-width: 900px) {
+    .testi-band, .testi-band--reverse { grid-template-columns: 1fr; }
+    .testi-band--reverse .testi-band__quote { order: 0; }
+    .testi-band > picture { min-height: 0; aspect-ratio: 3 / 2; }
+    .testi-band__quote { padding: var(--space-8) clamp(24px, 4vw, 48px); }
+  }
+</style>

@@ -21,6 +21,7 @@ export const esRoutes: Record<string, string> = {
   '/blog': '/es/blog',
   '/book-a-call': '/es/agenda-una-llamada',
   '/mexisoul-retreats': '/es/mexisoul-retreats',
+  '/testimonials': '/es/testimonios',
 };
 const enRoutes = Object.fromEntries(Object.entries(esRoutes).map(([en, es]) => [es, en]));
 
@@ -71,6 +72,7 @@ export const ui = {
       bookCall: 'Book a call',
       faq: 'FAQ',
       formerly: 'Formerly MexiSoul Retreats',
+      testimonials: 'Guest stories',
       favorite: 'Add us to your Google favorites',
     },
     switchLabel: 'ES',
@@ -114,6 +116,7 @@ export const ui = {
       bookCall: 'Agenda una llamada',
       faq: 'Preguntas frecuentes',
       formerly: 'Antes MexiSoul Retreats',
+      testimonials: 'Testimonios',
       favorite: 'Agréganos a tus favoritos de Google',
     },
     switchLabel: 'EN',

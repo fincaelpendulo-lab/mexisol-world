@@ -17,6 +17,7 @@ interface Props { limit?: number; }
 const { limit = 6 } = Astro.props;
 const es = pageLang(Astro.url) === 'es';
 const brand = href(es ? '/es/mexisoul-retreats' : '/mexisoul-retreats');
+const all = href(es ? '/es/testimonios' : '/testimonials');
 const month: Record<string, string> = { April: 'abril', May: 'mayo', October: 'octubre' };
 const when = (d: string) => (es ? d.replace(/^(\w+) (\d+)$/, (_, m, y) => `${month[m] ?? m} de ${y}`) : d);
 ---
@@ -37,6 +38,7 @@ const when = (d: string) => (es ? d.replace(/^(\w+) (\d+)$/, (_, m, y) => `${mon
         </li>
       ))}
     </ul>
+    <p style="margin-top:var(--space-6)"><a href={all}>{es ? 'Ver todos los testimonios y videos' : 'See all guest stories and videos'}</a></p>
   </div>
 </section>
 
