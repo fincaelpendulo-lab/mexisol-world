@@ -51,7 +51,7 @@ Psilocybin's main risks are psychological. A personal history of psychosis, schi
 
 ## What it costs
 
-One price per person covers everything: from $1,850 USD in a shared dorm to $2,775 USD in a deluxe room. Details in [how much a retreat costs](ayahuasca-retreat-cost).
+One price per person covers everything: from $1,800 USD in a shared dorm to $2,600 USD in a deluxe room. Details in [how much a retreat costs](ayahuasca-retreat-cost).
 
 ## The science
 

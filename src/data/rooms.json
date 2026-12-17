@@ -1,26 +1,30 @@
 {
   "currency": "USD",
-  "note": "Price per person for a seven-day, six-night retreat at the Finca, all-inclusive.",
+  "note": "Price per person for a seven-day, six-night retreat at the Finca, all-inclusive. priceUsd is the ayahuasca retreat; psilocybinPriceUsd is the psilocybin retreat.",
   "rooms": [
     {
       "id": "dorm",
       "name": "Shared dorm",
-      "priceUsd": 1850
+      "priceUsd": 1850,
+      "psilocybinPriceUsd": 1800
     },
     {
       "id": "semi-private",
       "name": "Semi-private villa",
-      "priceUsd": 2300
+      "priceUsd": 2300,
+      "psilocybinPriceUsd": 2200
     },
     {
       "id": "private",
       "name": "Private room",
-      "priceUsd": 2650
+      "priceUsd": 2650,
+      "psilocybinPriceUsd": 2500
     },
     {
       "id": "deluxe",
       "name": "Deluxe room",
-      "priceUsd": 2775
+      "priceUsd": 2775,
+      "psilocybinPriceUsd": 2600
     }
   ],
   "airportPickup": {

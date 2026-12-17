@@ -21,7 +21,7 @@ export const fincaPlace = {
   ...(site.geo.latitude != null && site.geo.longitude != null
     ? { geo: { '@type': 'GeoCoordinates', latitude: site.geo.latitude, longitude: site.geo.longitude } }
     : {}),
-  priceRange: `$${rooms.rooms[0].priceUsd}-$${rooms.rooms[rooms.rooms.length - 1].priceUsd} USD`,
+  priceRange: `$${Math.min(...rooms.rooms.flatMap((r) => [r.priceUsd, r.psilocybinPriceUsd]))}-$${Math.max(...rooms.rooms.flatMap((r) => [r.priceUsd, r.psilocybinPriceUsd]))} USD`,
 };
 
 interface EventInput {

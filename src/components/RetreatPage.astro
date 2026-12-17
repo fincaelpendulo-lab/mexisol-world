@@ -16,6 +16,7 @@ import { tr } from '../lib/retreats';
 import site from '../data/site.json';
 import { event, fincaLocation, person } from '../lib/schema';
 import { absolute } from '../lib/url';
+import { roomPrices } from '../lib/prices';
 
 interface Img { name: string; alt: string; position?: string; }
 interface Props {
@@ -35,6 +36,7 @@ interface Props {
 }
 const p = Astro.props;
 const dates = retreats.finca.filter((r) => r.medicine === p.medicine);
+const prices = roomPrices(p.medicine);
 const usd = (n: number) => `$${n.toLocaleString('en-US')} USD`;
 const lang = pageLang(Astro.url);
 const to = (path: string) => href(localize(path, lang));
@@ -55,7 +57,7 @@ const facts: [string, string][] = es
       ['Ceremonias', p.included[0]],
       ['Guía', `${p.guide.name}, con músicos y servidores en cada ceremonia`],
       ['Grupo', 'Hasta 15 personas'],
-      ['Precio', `Desde ${usd(rooms.rooms[0].priceUsd)} hasta ${usd(rooms.rooms[rooms.rooms.length - 1].priceUsd)} por persona, según la habitación`],
+      ['Precio', `Desde ${usd(prices[0].priceUsd)} hasta ${usd(prices[prices.length - 1].priceUsd)} por persona, según la habitación`],
       ['Aeropuerto', `Guadalajara (GDL), a una hora. Transporte ${usd(rooms.airportPickup.roundTripUsd)} viaje redondo`],
       ['Extras opcionales', `Bufo ${usd(rooms.extras.bufoUsd)}, masajes ${usd(rooms.extras.massageUsd)}`],
       ['Idiomas', 'Español e inglés'],
@@ -68,7 +70,7 @@ const facts: [string, string][] = es
       ['Ceremonies', p.included[0]],
       ['Guide', `${p.guide.name}, with musicians and servers in every ceremony`],
       ['Group size', 'Up to 15 guests'],
-      ['Price', `From ${usd(rooms.rooms[0].priceUsd)} to ${usd(rooms.rooms[rooms.rooms.length - 1].priceUsd)} per person, depending on the room`],
+      ['Price', `From ${usd(prices[0].priceUsd)} to ${usd(prices[prices.length - 1].priceUsd)} per person, depending on the room`],
       ['Airport', `Guadalajara (GDL), one hour away. Transport ${usd(rooms.airportPickup.roundTripUsd)} round trip`],
       ['Optional extras', `Bufo ${usd(rooms.extras.bufoUsd)}, massages ${usd(rooms.extras.massageUsd)}`],
       ['Languages', 'English and Spanish'],
@@ -99,7 +101,7 @@ const jsonLd = JSON.stringify({
         description: p.heroText,
         url: absolute(pagePath),
         location: fincaLocation,
-        prices: rooms.rooms.map((room) => ({ name: es ? roomName[room.id] ?? room.name : room.name, priceUsd: room.priceUsd })),
+        prices: prices.map((room) => ({ name: es ? roomName[room.id] ?? room.name : room.name, priceUsd: room.priceUsd })),
         bookingUrl: r.bookingUrl || undefined,
       }),
       performer: { '@id': `${site.url}/about#${guideKey}` },
@@ -186,7 +188,7 @@ const jsonLd = JSON.stringify({
       ))}
     </ul>
     <div class="grid rule-top rule-top--soft" style="--min:200px;--gap:var(--space-5);margin-top:var(--space-8);padding-top:var(--space-6)">
-      {rooms.rooms.map((r) => (
+      {prices.map((r) => (
         <div><p class="t-title" style="margin-bottom:var(--space-2)">{lang === 'es' ? roomName[r.id] ?? r.name : r.name}</p><p class="t-date muted">{usd(r.priceUsd)} <span class="t-caption">{t.perPerson}</span></p></div>
       ))}
     </div>

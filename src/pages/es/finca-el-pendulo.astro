@@ -15,10 +15,13 @@ import { tr } from '../../lib/retreats';
 import BookingTerms from '../../components/BookingTerms.astro';
 import Reviews from '../../components/Reviews.astro';
 import SubscribeForm from '../../components/SubscribeForm.astro';
+import { roomPrices, lowestPrice } from '../../lib/prices';
 import { event, fincaLocation, fincaPlace } from '../../lib/schema';
 
 const usd = (n: number) => `$${n.toLocaleString('en-US')} USD`;
 const price = Object.fromEntries(rooms.rooms.map((r) => [r.id, r.priceUsd]));
+const psiPrice = Object.fromEntries(rooms.rooms.map((r) => [r.id, r.psilocybinPriceUsd]));
+const bothPrices = (id: string) => `Ayahuasca ${usd(price[id])} · Psilocibina ${usd(psiPrice[id])}`;
 const medicinePage: Record<string, string> = { ayahuasca: '/es/retiro-de-ayahuasca', psilocybin: '/es/retiro-de-psilocibina', wellness: '/es/retiro-sitka-sol', newyear: '/es/ano-nuevo', women: '/es/retiro-de-mujeres' };
 const inYear = retreats.finca.filter((r) => r.start.startsWith(String(retreats.year))).length;
 
@@ -48,13 +51,13 @@ const week = [
   { img: 'guests-sharing-a-candlelit-dinner-at', alt: 'Huéspedes compartiendo la cena en una mesa larga con luz cálida', cap: 'La cena juntos' },
 ];
 const roomTypes = [
-  { type: 'dorm' as const, name: 'Dormitorio compartido', price: price.dorm, text: 'Compartido con hasta otras tres personas en la casa que construyeron los voluntarios entre las plataneras. Buena opción si vienes solo o sola y quieres compañía.' },
-  { type: 'villa' as const, name: 'Villa semiprivada', price: price['semi-private'], text: 'Una o dos personas. Baño compartido, cortinas para privacidad y vista al oriente, hacia el amanecer y los caballos.' },
-  { type: 'private' as const, name: 'Habitación privada', price: price.private, text: 'Una o dos personas, con baño privado.' },
-  { type: 'deluxe' as const, name: 'Habitación deluxe', price: price.deluxe, text: 'Las únicas habitaciones con jacuzzi propio. Cama queen, un sofá cama para una tercera persona y baño privado. Solo hay dos.' },
+  { type: 'dorm' as const, name: 'Dormitorio compartido', price: bothPrices('dorm'), text: 'Compartido con hasta otras tres personas en la casa que construyeron los voluntarios entre las plataneras. Buena opción si vienes solo o sola y quieres compañía.' },
+  { type: 'villa' as const, name: 'Villa semiprivada', price: bothPrices('semi-private'), text: 'Una o dos personas. Baño compartido, cortinas para privacidad y vista al oriente, hacia el amanecer y los caballos.' },
+  { type: 'private' as const, name: 'Habitación privada', price: bothPrices('private'), text: 'Una o dos personas, con baño privado.' },
+  { type: 'deluxe' as const, name: 'Habitación deluxe', price: bothPrices('deluxe'), text: 'Las únicas habitaciones con jacuzzi propio. Cama queen, un sofá cama para una tercera persona y baño privado. Solo hay dos.' },
 ];
 
-const offers = rooms.rooms.map((r) => ({ name: r.name, priceUsd: r.priceUsd }));
+const offersFor = (medicine: string) => roomPrices(medicine).map((r) => ({ name: r.name, priceUsd: r.priceUsd }));
 const events = retreats.finca.map((r) => event({
   name: `${tr(r.title, 'es')} en Finca El Péndulo`,
   start: r.start,
@@ -70,13 +73,13 @@ const events = retreats.finca.map((r) => event({
     : `Siete días, seis noches, todo incluido. Tres ceremonias: dos con ${r.medicine === 'ayahuasca' ? 'ayahuasca' : 'psilocibina'} y una con Satori. Hasta 15 personas.`,
   url: absolute(medicinePage[r.medicine] ?? '/es/finca-el-pendulo'),
   location: fincaLocation,
-  prices: r.noPrice ? undefined : offers,
+  prices: r.noPrice ? undefined : offersFor(r.medicine),
   bookingUrl: r.bookingUrl,
 }));
 ---
 <BaseLayout
   title="Retiros en Finca El Péndulo, Jalisco | MexiSol World"
-  description={`Retiros de ayahuasca, psilocibina y bienestar en ${retreats.year} en Finca El Péndulo, cerca de Guadalajara. Desde $1,850 USD por persona, todo incluido, hasta 15 personas.`}
+  description={`Retiros de ayahuasca, psilocibina y bienestar en ${retreats.year} en Finca El Péndulo, cerca de Guadalajara. Desde $1,800 USD por persona, todo incluido, hasta 15 personas.`}
   path="/es/finca-el-pendulo"
   lang="es"
   current="finca"
@@ -207,7 +210,7 @@ const events = retreats.finca.map((r) => event({
       <h2 class="t-heading" style="margin-bottom:var(--space-5)">Cada habitación tiene nombre</h2>
       <p class="muted" style="max-width:var(--measure);margin-bottom:var(--space-7)">Un solo precio cubre todo el retiro: ceremonias, comidas, actividades y tu cama. Los precios son por persona. Si compartes habitación con una amistad o tu pareja, cada quien recibe 10% de descuento.</p>
       <div class="grid" style="--min:240px;--gap:var(--space-7) var(--space-3);margin-bottom:var(--space-9)">
-        {roomTypes.map((r) => <RoomCard type={r.type} name={r.name} price={usd(r.price)} text={r.text} />)}
+        {roomTypes.map((r) => <RoomCard type={r.type} name={r.name} price={r.price} text={r.text} />)}
       </div>
       <p class="t-caption muted" style="margin-top:var(--space-7)">Traslado desde el aeropuerto de Guadalajara: {usd(rooms.airportPickup.oneWayUsd)} sencillo, {usd(rooms.airportPickup.roundTripUsd)} redondo. Vuelos no incluidos.</p>
     </div>
@@ -220,7 +223,7 @@ const events = retreats.finca.map((r) => event({
       <p class="label" style="margin-bottom:var(--space-5)">Próximamente en Finca El Péndulo</p>
       <div class="split-head">
         <h2 class="t-heading">Retiros en la Finca</h2>
-        <p class="muted" style="max-width:440px">Siete días, seis noches, todo incluido. Hasta 15 personas. Desde {usd(price.dorm)} según tu habitación.</p>
+        <p class="muted" style="max-width:440px">Siete días, seis noches, todo incluido. Hasta 15 personas. Desde {usd(lowestPrice)} según tu habitación.</p>
       </div>
       <ul class="rule-list date-table">
         {retreats.finca.map((r) => (

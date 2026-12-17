@@ -12,6 +12,7 @@ export const GET: APIRoute = async () => {
   const list = upcoming('en');
   const blog = (await posts('en')).slice(0, 40);
   const prices = rooms.rooms.map((r) => `${r.name} $${r.priceUsd.toLocaleString('en-US')} USD`).join(', ');
+  const psiPrices = rooms.rooms.map((r) => `${r.name} $${r.psilocybinPriceUsd.toLocaleString('en-US')} USD`).join(', ');
   const lines = [
     '# MexiSol World',
     '',
@@ -29,7 +30,9 @@ export const GET: APIRoute = async () => {
     '- Ayahuasca retreat: 2 ayahuasca ceremonies and 1 Satori ceremony, led by Humberto Alcalá. The ayahuasca is prepared in Pucallpa, Perú.',
     '- Psilocybin retreat: led by Krista.',
     '- Host: Marina, founder of Finca El Péndulo (2017).',
-    `- Prices per person: ${prices}. Two guests sharing a room get ${rooms.sharedRoomDiscount}% off each.`,
+    `- Ayahuasca retreat prices per person: ${prices}.`,
+    `- Psilocybin retreat prices per person: ${psiPrices}.`,
+    `- Two guests sharing a room get ${rooms.sharedRoomDiscount}% off each.`,
     `- Booking: ${rooms.booking.depositPercent}% deposit, balance ${rooms.booking.balanceDaysBefore} days before the retreat. Every guest has a screening call before anything is confirmed.`,
     '- Languages: English and Spanish.',
     `- Contact: WhatsApp ${site.whatsapp.display}, ${site.email}. Book a call: ${absolute('/book-a-call')}`,

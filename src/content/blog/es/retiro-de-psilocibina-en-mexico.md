@@ -51,7 +51,7 @@ Los principales riesgos de la psilocibina son psicológicos. Tener antecedentes 
 
 ## Cuánto cuesta
 
-Un solo precio por persona lo cubre todo: desde $1,850 USD en dormitorio compartido hasta $2,775 USD en habitación deluxe. Detalles en [cuánto cuesta un retiro](cuanto-cuesta-un-retiro-de-ayahuasca).
+Un solo precio por persona lo cubre todo: desde $1,800 USD en dormitorio compartido hasta $2,600 USD en habitación deluxe. Detalles en [cuánto cuesta un retiro](cuanto-cuesta-un-retiro-de-ayahuasca).
 
 ## La ciencia
 

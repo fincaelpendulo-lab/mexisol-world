@@ -6,7 +6,7 @@ import Button from '../Button.astro';
 import Photo from '../Photo.astro';
 import Reviews from '../Reviews.astro';
 import site from '../../data/site.json';
-import rooms from '../../data/rooms.json';
+import { lowestPrice } from '../../lib/prices';
 import { href, whatsappUrl } from '../../lib/url';
 import { localize, type Lang } from '../../lib/i18n';
 import { faqPage, person, listings } from '../../lib/schema';
@@ -16,7 +16,7 @@ const { lang = 'en' } = Astro.props;
 const es = lang === 'es';
 const path = localize('/mexisoul-retreats', lang);
 const to = (p: string) => href(localize(p, lang));
-const from = `$${rooms.rooms[0].priceUsd.toLocaleString('en-US')} USD`;
+const from = `$${lowestPrice.toLocaleString('en-US')} USD`;
 
 const t = es
   ? {

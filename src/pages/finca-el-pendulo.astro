@@ -14,10 +14,13 @@ import { href, absolute, registerHref } from '../lib/url';
 import BookingTerms from '../components/BookingTerms.astro';
 import Reviews from '../components/Reviews.astro';
 import SubscribeForm from '../components/SubscribeForm.astro';
+import { roomPrices, lowestPrice } from '../lib/prices';
 import { event, fincaLocation, fincaPlace } from '../lib/schema';
 
 const usd = (n: number) => `$${n.toLocaleString('en-US')} USD`;
 const price = Object.fromEntries(rooms.rooms.map((r) => [r.id, r.priceUsd]));
+const psiPrice = Object.fromEntries(rooms.rooms.map((r) => [r.id, r.psilocybinPriceUsd]));
+const bothPrices = (id: string) => `Ayahuasca ${usd(price[id])} · Psilocybin ${usd(psiPrice[id])}`;
 const medicinePage: Record<string, string> = { ayahuasca: '/ayahuasca-retreat', psilocybin: '/psilocybin-retreat', wellness: '/sitka-sol-wellness-retreat', newyear: '/new-year-retreat', women: '/es/retiro-de-mujeres' };
 const inYear = retreats.finca.filter((r) => r.start.startsWith(String(retreats.year))).length;
 
@@ -47,13 +50,13 @@ const week = [
   { img: 'guests-sharing-a-candlelit-dinner-at', alt: 'Guests sharing dinner at a long table in warm light', cap: 'Dinner together' },
 ];
 const roomTypes = [
-  { type: 'dorm' as const, name: 'Shared dorm', price: price.dorm, text: 'Shared with up to three other guests in the house volunteers built among the banana trees. Good if you are coming on your own and want company.' },
-  { type: 'villa' as const, name: 'Semi-private villa', price: price['semi-private'], text: 'One or two guests. Shared bathroom, privacy curtains, east-facing for sunrise and the horses.' },
-  { type: 'private' as const, name: 'Private room', price: price.private, text: 'One or two guests, with a private bathroom.' },
-  { type: 'deluxe' as const, name: 'Deluxe room', price: price.deluxe, text: 'The only rooms with their own jacuzzi. Queen bed, a sofa bed for a third guest and a private bathroom. There are only two.' },
+  { type: 'dorm' as const, name: 'Shared dorm', price: bothPrices('dorm'), text: 'Shared with up to three other guests in the house volunteers built among the banana trees. Good if you are coming on your own and want company.' },
+  { type: 'villa' as const, name: 'Semi-private villa', price: bothPrices('semi-private'), text: 'One or two guests. Shared bathroom, privacy curtains, east-facing for sunrise and the horses.' },
+  { type: 'private' as const, name: 'Private room', price: bothPrices('private'), text: 'One or two guests, with a private bathroom.' },
+  { type: 'deluxe' as const, name: 'Deluxe room', price: bothPrices('deluxe'), text: 'The only rooms with their own jacuzzi. Queen bed, a sofa bed for a third guest and a private bathroom. There are only two.' },
 ];
 
-const offers = rooms.rooms.map((r) => ({ name: r.name, priceUsd: r.priceUsd }));
+const offersFor = (medicine: string) => roomPrices(medicine).map((r) => ({ name: r.name, priceUsd: r.priceUsd }));
 const events = retreats.finca.map((r) => event({
   name: `${r.title} at Finca El Péndulo`,
   start: r.start,
@@ -69,13 +72,13 @@ const events = retreats.finca.map((r) => event({
     : `Seven days, six nights, all-inclusive. Three ceremonies: two with ${r.medicine} and one with Satori. Up to 15 guests.`,
   url: absolute(medicinePage[r.medicine] ?? '/finca-el-pendulo'),
   location: fincaLocation,
-  prices: r.noPrice ? undefined : offers,
+  prices: r.noPrice ? undefined : offersFor(r.medicine),
   bookingUrl: r.bookingUrl,
 }));
 ---
 <BaseLayout
   title="Retreats at Finca El Péndulo, Jalisco | MexiSol World"
-  description="Ayahuasca, psilocybin and wellness retreats in 2027 at Finca El Péndulo, near Guadalajara. From $1,850 USD per person, all-inclusive, up to 15 guests."
+  description="Ayahuasca, psilocybin and wellness retreats in 2027 at Finca El Péndulo, near Guadalajara. From $1,800 USD per person, all-inclusive, up to 15 guests."
   path="/finca-el-pendulo"
   current="finca"
   ogImage="finca"
@@ -205,7 +208,7 @@ const events = retreats.finca.map((r) => event({
       <h2 class="t-heading" style="margin-bottom:var(--space-5)">Every room has a name</h2>
       <p class="muted" style="max-width:var(--measure);margin-bottom:var(--space-7)">One price covers the whole retreat: ceremonies, meals, activities and your bed. Prices are per person. Share a room with a friend or partner and each of you gets 10% off.</p>
       <div class="grid" style="--min:240px;--gap:var(--space-7) var(--space-3);margin-bottom:var(--space-9)">
-        {roomTypes.map((r) => <RoomCard type={r.type} name={r.name} price={usd(r.price)} text={r.text} />)}
+        {roomTypes.map((r) => <RoomCard type={r.type} name={r.name} price={r.price} text={r.text} />)}
       </div>
       <p class="t-caption muted" style="margin-top:var(--space-7)">Airport pickup from Guadalajara: {usd(rooms.airportPickup.oneWayUsd)} one way, {usd(rooms.airportPickup.roundTripUsd)} round trip. Flights not included.</p>
     </div>
@@ -218,7 +221,7 @@ const events = retreats.finca.map((r) => event({
       <p class="label" style="margin-bottom:var(--space-5)">Coming up at Finca El Péndulo</p>
       <div class="split-head">
         <h2 class="t-heading">Retreats at the Finca</h2>
-        <p class="muted" style="max-width:440px">Seven days, six nights, all-inclusive. Up to 15 guests. From {usd(price.dorm)} depending on your room.</p>
+        <p class="muted" style="max-width:440px">Seven days, six nights, all-inclusive. Up to 15 guests. From {usd(lowestPrice)} depending on your room.</p>
       </div>
       <ul class="rule-list date-table">
         {retreats.finca.map((r) => (
