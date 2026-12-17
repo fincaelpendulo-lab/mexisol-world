@@ -23,6 +23,7 @@ export const GET: APIRoute = async () => {
     `- Website: ${site.url}`,
     `- Location: Finca El Péndulo, ${site.address.street}, ${site.address.locality}, ${site.address.region}, Mexico. 14 acres of countryside.`,
     `- Nearest airport: Guadalajara (GDL), about one hour by road. Airport pickup $${rooms.airportPickup.oneWayUsd} USD one way, $${rooms.airportPickup.roundTripUsd} USD round trip.`,
+    `- Optional extras on both retreats: Bufo $${rooms.extras.bufoUsd} USD, massages $${rooms.extras.massageUsd} USD.`,
     '- Retreat length: 7 days, 6 nights, all-inclusive.',
     '- Group size: up to 15 guests.',
     '- Ayahuasca retreat: 2 ayahuasca ceremonies and 1 Satori ceremony, led by Humberto Alcalá. The ayahuasca is prepared in Pucallpa, Perú.',

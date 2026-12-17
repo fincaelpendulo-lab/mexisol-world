@@ -50,7 +50,7 @@ const [first, ...rest] = list;
       {first && (
         <article class="post-feature">
           <a href={href(postPath(first))} class="post-feature__photo" tabindex="-1" aria-hidden="true">
-            <Photo name={first.data.image} alt="" sizes="(max-width: 760px) 100vw, 55vw" widths={[480, 800, 1200]} priority class="ratio-3-2" />
+            <Photo name={first.data.image} alt={first.data.imageAlt} sizes="(max-width: 760px) 100vw, 55vw" widths={[480, 800, 1200]} priority class="ratio-3-2" />
           </a>
           <div class="post-feature__text">
             <p class="t-caption muted"><time datetime={first.data.date.toISOString().slice(0, 10)}>{formatDate(first.data.date, lang)}</time> · {readingTime(first)} {t.min}</p>
@@ -64,7 +64,7 @@ const [first, ...rest] = list;
           {rest.map((p) => (
             <li>
               <article class="stack" style="--stack:var(--space-3)">
-                <a href={href(postPath(p))} tabindex="-1" aria-hidden="true"><Photo name={p.data.image} alt="" sizes="(max-width: 760px) 100vw, 33vw" widths={[400, 640, 900]} class="ratio-3-2" /></a>
+                <a href={href(postPath(p))} tabindex="-1" aria-hidden="true"><Photo name={p.data.image} alt={p.data.imageAlt} sizes="(max-width: 760px) 100vw, 33vw" widths={[400, 640, 900]} class="ratio-3-2" /></a>
                 <p class="t-caption muted" style="margin-top:var(--space-3)"><time datetime={p.data.date.toISOString().slice(0, 10)}>{formatDate(p.data.date, lang)}</time> · {readingTime(p)} {t.min}</p>
                 <h2 class="t-title"><a href={href(postPath(p))} class="post-link">{p.data.title}</a></h2>
                 <p class="muted">{p.data.description}</p>

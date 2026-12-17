@@ -56,7 +56,8 @@ const facts: [string, string][] = es
       ['Guía', `${p.guide.name}, con músicos y servidores en cada ceremonia`],
       ['Grupo', 'Hasta 15 personas'],
       ['Precio', `Desde ${usd(rooms.rooms[0].priceUsd)} hasta ${usd(rooms.rooms[rooms.rooms.length - 1].priceUsd)} por persona, según la habitación`],
-      ['Aeropuerto', `Guadalajara (GDL), a una hora. Traslado desde $${rooms.airportPickup.oneWayUsd} USD`],
+      ['Aeropuerto', `Guadalajara (GDL), a una hora. Transporte ${usd(rooms.airportPickup.roundTripUsd)} viaje redondo`],
+      ['Extras opcionales', `Bufo ${usd(rooms.extras.bufoUsd)}, masajes ${usd(rooms.extras.massageUsd)}`],
       ['Idiomas', 'Español e inglés'],
       ['Antes de confirmar', 'Llamada y revisión de salud y medicamentos'],
       ...(next[0] ? [['Próxima fecha', dateRange(next[0].start, next[0].end, false, lang)] as [string, string]] : []),
@@ -68,10 +69,23 @@ const facts: [string, string][] = es
       ['Guide', `${p.guide.name}, with musicians and servers in every ceremony`],
       ['Group size', 'Up to 15 guests'],
       ['Price', `From ${usd(rooms.rooms[0].priceUsd)} to ${usd(rooms.rooms[rooms.rooms.length - 1].priceUsd)} per person, depending on the room`],
-      ['Airport', `Guadalajara (GDL), one hour away. Pickup from $${rooms.airportPickup.oneWayUsd} USD`],
+      ['Airport', `Guadalajara (GDL), one hour away. Transport ${usd(rooms.airportPickup.roundTripUsd)} round trip`],
+      ['Optional extras', `Bufo ${usd(rooms.extras.bufoUsd)}, massages ${usd(rooms.extras.massageUsd)}`],
       ['Languages', 'English and Spanish'],
       ['Before you are confirmed', 'A call and a review of your health and medications'],
       ...(next[0] ? [['Next date', dateRange(next[0].start, next[0].end, false, lang)] as [string, string]] : []),
+    ];
+// Optional extras, the same on both retreats, with their prices.
+const extras: [string, string][] = es
+  ? [
+      ['Transporte desde y hacia el aeropuerto de Guadalajara', `${usd(rooms.airportPickup.roundTripUsd)} viaje redondo`],
+      ['Bufo', usd(rooms.extras.bufoUsd)],
+      ['Masajes', usd(rooms.extras.massageUsd)],
+    ]
+  : [
+      ['Transport to and from Guadalajara airport', `${usd(rooms.airportPickup.roundTripUsd)} round trip`],
+      ['Bufo', usd(rooms.extras.bufoUsd)],
+      ['Massages', usd(rooms.extras.massageUsd)],
     ];
 const jsonLd = JSON.stringify({
   '@context': 'https://schema.org',
@@ -118,7 +132,10 @@ const jsonLd = JSON.stringify({
       <h2 class="label" style="margin-bottom:var(--space-5)">{t.included}</h2>
       <ul class="rule-list">
         {p.included.map((i) => <li>{i}</li>)}
-        <li class="muted">{p.optional}</li>
+      </ul>
+      <h3 class="label" style="margin:var(--space-7) 0 var(--space-5)">{es ? 'Opcional, con costo extra' : 'Optional, at extra cost'}</h3>
+      <ul class="rule-list extras">
+        {extras.map(([name, price]) => <li><span>{name}</span><span class="extras__price">{price}</span></li>)}
       </ul>
     </div>
   </div>
@@ -200,6 +217,8 @@ const jsonLd = JSON.stringify({
   .facts__list > div { padding: var(--space-4) 0; border-bottom: 1px solid var(--hairline); }
   .facts__list dt { text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: var(--space-1); }
   .facts__list dd { margin: 0; }
+  .extras li { display: flex; justify-content: space-between; gap: var(--space-5); }
+  .extras__price { white-space: nowrap; color: var(--ink-muted); }
   .days, .date-cards { list-style: none; margin: 0; padding: 0; }
   .deep .days .label { color: var(--brand-ochre); }
   .date-cards .date-card { height: 100%; }

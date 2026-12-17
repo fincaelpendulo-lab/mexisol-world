@@ -1,6 +1,6 @@
 ---
 title: "Cómo elegir un retiro de ayahuasca seguro: lista de revisión"
-description: "Diez cosas que revisar antes de reservar un retiro de ayahuasca: evaluación, guías, equipo, integración, emergencias, precio y reseñas. Preguntas para cualquier centro."
+description: "Diez cosas que revisar antes de reservar un retiro de ayahuasca: evaluación, guías, equipo, integración, emergencias, precio y reseñas."
 date: 2026-06-29
 updated: 2026-10-23
 image: blog-altar-candles

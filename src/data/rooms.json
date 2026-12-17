@@ -27,6 +27,10 @@
     "oneWayUsd": 60,
     "roundTripUsd": 110
   },
+  "extras": {
+    "bufoUsd": 150,
+    "massageUsd": 90
+  },
   "sharedRoomDiscount": 10,
   "newsletterDiscountUsd": 100,
   "booking": {
