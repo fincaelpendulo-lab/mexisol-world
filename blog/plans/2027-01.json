@@ -1,0 +1,782 @@
+{
+  "month": "2027-01",
+  "createdAt": "2026-12-25",
+  "profilesSource": "https://claude.ai/artifact/HzHNgQLFgdUT9yDLUykpVQ",
+  "posts": [
+    {
+      "date": "2027-01-02",
+      "profile": "Crossroads",
+      "slug": "how-to-reset-your-life",
+      "slugEs": "como-reiniciar-tu-vida",
+      "title": "How to reset your life when you feel stuck",
+      "titleEs": "Cómo reiniciar tu vida cuando te sientes estancado",
+      "keyword": "how to reset your life",
+      "keywordEs": "cómo reiniciar tu vida",
+      "secondary": [
+        "life reset",
+        "starting over at 40",
+        "feeling stuck in life",
+        "empezar de nuevo a los 40",
+        "life reset retreat Mexico"
+      ],
+      "intent": "informational",
+      "searcherQuestion": "I feel stuck and the new year just started. How do I actually begin again?",
+      "angle": "Results are mostly podcasts, coaching programs and personal essays about starting over at 40. We offer the inner route: pause, name what is ending, then choose. Different from /blog/midlife-spiritual-awakening (what the feeling means) and the planned resolutions post for Dec 31 (why goals fail): this is about a whole-life pause.",
+      "outline": [
+        "Stuck is information, not failure",
+        "A reset starts with an ending",
+        "The in-between: why not knowing is part of it",
+        "Five questions to ask before you change anything",
+        "Small resets you can do this week",
+        "When a week away helps, and when it does not",
+        "FAQ"
+      ],
+      "internalLinks": [
+        "/blog/midlife-spiritual-awakening",
+        "/blog/spiritual-new-year",
+        "/blog/ayahuasca-intention",
+        "/upcoming-retreats",
+        "/book-a-call"
+      ],
+      "sourceLeads": [
+        "William Bridges, Transitions: Making Sense of Life's Changes (endings, neutral zone, beginnings)",
+        "Bruce Feiler, Life Is in the Transitions (2020)",
+        "Arnold van Gennep, The Rites of Passage (1909), and Victor Turner on liminality",
+        "Dai, Milkman & Riis 2014, Management Science, the fresh start effect"
+      ],
+      "cta": "book-a-call",
+      "notes": "January reset hook. Do not promise clarity. Suggest professional support if feeling low lasts."
+    },
+    {
+      "date": "2027-01-04",
+      "profile": "Pattern Breaker",
+      "slug": "dry-january-spiritual",
+      "slugEs": "enero-sin-alcohol",
+      "title": "Dry January, the spiritual side: what a month without alcohol shows you",
+      "titleEs": "Enero sin alcohol: lo que un mes sin beber te muestra por dentro",
+      "keyword": "dry January spiritual",
+      "keywordEs": "enero sin alcohol",
+      "secondary": [
+        "dry January benefits",
+        "what to expect in dry January",
+        "enero seco",
+        "one month without alcohol",
+        "dry vs sober"
+      ],
+      "intent": "informational",
+      "searcherQuestion": "I'm not drinking this January. What can this month teach me beyond better sleep?",
+      "angle": "Top results in both languages are health news about the liver, sleep and weight. Few treat the month as inner practice: what the drink was covering, what evenings feel like without it. Different from /blog/stay-sober-during-the-holidays (getting through parties).",
+      "outline": [
+        "What Dry January is and where it comes from",
+        "The first week: what the glass was covering",
+        "Dry or sober: willpower and meaning",
+        "A simple evening ritual in place of the drink",
+        "What to write down each week",
+        "February: what do you want to keep?",
+        "When stopping needs medical help",
+        "FAQ"
+      ],
+      "internalLinks": [
+        "/blog/stay-sober-during-the-holidays",
+        "/blog/ayahuasca-for-addiction",
+        "/blog/change-habits-after-retreat",
+        "/blog/gabor-mate-ayahuasca",
+        "/book-a-call"
+      ],
+      "sourceLeads": [
+        "Alcohol Change UK, origin and aim of the Dry January campaign (2013)",
+        "de Visser et al. 2016, Health Psychology, follow-up of Dry January participants",
+        "UAB Medicine, article on 31 days of sobriety and connection",
+        "Annie Grace, This Naked Mind",
+        "Holly Whitaker, Quit Like a Woman"
+      ],
+      "cta": "book-a-call",
+      "notes": "Important: people who drink heavily every day can have dangerous withdrawal and must talk to a doctor before stopping. We are not a detox or a rehab."
+    },
+    {
+      "date": "2027-01-05",
+      "profile": "Returning Journeyer",
+      "slug": "master-plant-dieta",
+      "slugEs": "dieta-de-plantas-maestras",
+      "title": "What is a master plant dieta? Learning from one plant in silence",
+      "titleEs": "¿Qué es una dieta de plantas maestras? Aprender de una planta en silencio",
+      "keyword": "what is a master plant dieta",
+      "keywordEs": "qué es una dieta de plantas maestras",
+      "secondary": [
+        "teacher plants",
+        "Shipibo dieta",
+        "plantas con madre",
+        "ayahuasca dieta meaning",
+        "dieta in the Amazon"
+      ],
+      "intent": "informational",
+      "searcherQuestion": "I've sat with ayahuasca. What is a master plant dieta, and is it for me?",
+      "angle": "Results are retreat listings and academic PDFs, with no clear middle ground. We explain the tradition plainly and separate it from the pre-ceremony food diet, which people confuse. Links to our Tarapoto dieta (Feb 1-10, 2027).",
+      "outline": [
+        "Two meanings of the word dieta",
+        "Teacher plants: plants with a mother",
+        "What happens during a dieta: one plant, simple food, quiet",
+        "Why silence and restriction are the teaching",
+        "How it differs from an ayahuasca retreat",
+        "Who it is for, and who should wait",
+        "Our dieta in Tarapoto",
+        "FAQ"
+      ],
+      "internalLinks": [
+        "/international-retreats",
+        "/blog/how-to-prepare-for-ayahuasca",
+        "/blog/ayahuasca-and-spirituality",
+        "/blog/ayahuasca-mexico-vs-peru",
+        "/book-a-call"
+      ],
+      "sourceLeads": [
+        "Jauregui et al. 2011, J Ethnopharmacology, 'Plantas con madre'",
+        "2021 J Ethnopharmacology paper on the dieta in Peruvian Amazonian medicine (UCL repository)",
+        "Hadlock, University of Chicago dissertation on Shipibo plant diets",
+        "Luis Eduardo Luna, Vegetalismo (1986)"
+      ],
+      "cta": "book-a-call",
+      "notes": "State only what the site says about Tarapoto: ten days, one teacher plant, simple diet, long quiet, for people who have already sat in ceremony. No price or booking link is listed. Humberto trained in Peru through long master plant dietas (site). No dosing or plant preparation instructions."
+    },
+    {
+      "date": "2027-01-07",
+      "profile": "Healing Seeker",
+      "slug": "inner-child-ayahuasca",
+      "slugEs": "nino-interior-y-ayahuasca",
+      "title": "The inner child and ayahuasca: meeting who you were",
+      "titleEs": "El niño interior y la ayahuasca: encontrarte con quien fuiste",
+      "keyword": "inner child ayahuasca",
+      "keywordEs": "niño interior ayahuasca",
+      "secondary": [
+        "inner child work",
+        "childhood memories in ceremony",
+        "ayahuasca childhood trauma",
+        "sanar al niño interior",
+        "self-compassion after ayahuasca"
+      ],
+      "intent": "informational",
+      "searcherQuestion": "People say they met their inner child in ceremony. What does that mean, and could I handle it?",
+      "angle": "The top result is one practitioner article, followed by personal essays. We join the idea, the stories and the research, including a 2024 study that did not find childhood trauma linked to harder ceremonies. Different from the planned ancestral post (family line): this is about your own childhood.",
+      "outline": [
+        "What 'inner child' means and where the idea comes from",
+        "How it shows up in ceremony",
+        "What the research says, and its limits",
+        "Compassion before explanation",
+        "If a hard memory comes",
+        "Ways to stay in touch with that child at home",
+        "When therapy is the right place",
+        "FAQ"
+      ],
+      "internalLinks": [
+        "/blog/difficult-ayahuasca-ceremony",
+        "/blog/what-ayahuasca-teaches",
+        "/blog/is-ayahuasca-right-for-me",
+        "/blog/what-does-holding-space-mean",
+        "/medical",
+        "/book-a-call"
+      ],
+      "sourceLeads": [
+        "Cassidy, Healy, Henje & D'Andrea 2024, Drug Science, Policy and Law, childhood trauma and ayahuasca",
+        "John Bradshaw, Homecoming (1990)",
+        "Richard Schwartz, No Bad Parts (IFS)",
+        "Psychedelic Support, 'Healing the Inner Child with Ayahuasca'"
+      ],
+      "cta": "book-a-call",
+      "notes": "No healing or trauma-treatment claims in our voice. Memories in ceremony are not proof of events; say so gently. Suggest a therapist."
+    },
+    {
+      "date": "2027-01-09",
+      "profile": "Local Seeker",
+      "slug": "what-is-a-limpia",
+      "slugEs": "que-es-una-limpia-espiritual",
+      "title": "What is a limpia? Mexico's spiritual cleansing",
+      "titleEs": "¿Qué es una limpia espiritual? Tradición, hierbas y significado",
+      "keyword": "what is a limpia",
+      "keywordEs": "qué es una limpia espiritual",
+      "secondary": [
+        "limpia con huevo",
+        "limpia con hierbas",
+        "curanderismo",
+        "Mexican spiritual cleansing",
+        "limpias de año nuevo"
+      ],
+      "intent": "informational",
+      "searcherQuestion": "What is a limpia really, what is each element for, and where does it come from?",
+      "angle": "Spanish results are how-to notes and egg-reading lists from news and TV sites. We give the history, the meaning and respect for curanderas, without superstition or fear selling. A strong Mexican tradition topic beside temazcal, cacao and velada.",
+      "outline": [
+        "What a limpia is",
+        "Indigenous, African and European roots",
+        "Egg, herbs, smoke: what each one stands for",
+        "The curandera and the community",
+        "What a limpia can and cannot do",
+        "How to spot someone who sells fear",
+        "Cleansing as preparation for inner work",
+        "FAQ"
+      ],
+      "internalLinks": [
+        "/blog/what-is-a-temazcal",
+        "/blog/cacao-ceremony",
+        "/blog/maria-sabina-mushroom-velada",
+        "/finca-el-pendulo",
+        "/book-a-call"
+      ],
+      "sourceLeads": [
+        "México Desconocido, 'Tradición de la limpia con huevo'",
+        "USC Digital Folklore Archives, Huevo Limpia",
+        "Omega Institute, 'What is a limpia?'",
+        "Elena Avila, Woman Who Glows in the Dark (1999)",
+        "UNAM, Biblioteca Digital de la Medicina Tradicional Mexicana"
+      ],
+      "cta": "book-a-call",
+      "notes": "We do not state that limpias are part of our retreat: not confirmed on the site. No claim that it treats illness."
+    },
+    {
+      "date": "2027-01-11",
+      "profile": "Caregiver",
+      "slug": "why-is-it-hard-to-receive-help",
+      "slugEs": "por-que-me-cuesta-recibir-ayuda",
+      "title": "Why is it so hard to receive help when you always give it?",
+      "titleEs": "¿Por qué me cuesta tanto recibir ayuda si siempre la doy?",
+      "keyword": "why is it hard to receive help",
+      "keywordEs": "por qué me cuesta recibir ayuda",
+      "secondary": [
+        "always the strong one",
+        "learning to receive",
+        "how to accept help",
+        "caregiver guilt",
+        "hyper-independence"
+      ],
+      "intent": "informational",
+      "searcherQuestion": "I look after everyone. Why do I feel guilty the moment someone looks after me?",
+      "angle": "Results speak to family caregivers with practical tips; material for nurses and therapists is thin. We go to the identity underneath (the strong one) and treat receiving as a spiritual practice. Different from /blog/retreat-for-nurses-burnout (the retreat) and /blog/what-does-holding-space-mean (the concept).",
+      "outline": [
+        "The one who is always fine",
+        "What giving protects you from",
+        "Guilt, control and the fear of being a burden",
+        "Receiving as a practice",
+        "Small ways to practice this week",
+        "What it is like to be held for a few days",
+        "FAQ"
+      ],
+      "internalLinks": [
+        "/blog/what-does-holding-space-mean",
+        "/blog/retreat-for-nurses-burnout",
+        "/testimonials",
+        "/upcoming-retreats",
+        "/book-a-call"
+      ],
+      "sourceLeads": [
+        "AARP, 'Seeking, then rejecting help'",
+        "Kristin Neff & Christopher Germer on self-compassion for caregivers",
+        "Rachel Naomi Remen, Kitchen Table Wisdom (1996)",
+        "The Nurses' Breakroom podcast, episode 56 on asking for help without guilt",
+        "Brené Brown, The Gifts of Imperfection"
+      ],
+      "cta": "book-a-call",
+      "notes": "Write for all genders. Not a women's retreat post."
+    },
+    {
+      "date": "2027-01-12",
+      "profile": "Psilocybin-Curious Woman",
+      "slug": "how-to-prepare-for-a-psilocybin-retreat",
+      "slugEs": "como-prepararse-para-un-retiro-de-hongos",
+      "title": "How to prepare for a psilocybin retreat: mind, body and heart",
+      "titleEs": "Cómo prepararte para un retiro de hongos: mente, cuerpo y corazón",
+      "keyword": "how to prepare for a psilocybin retreat",
+      "keywordEs": "cómo prepararse para un retiro de hongos",
+      "secondary": [
+        "psilocybin retreat preparation",
+        "set and setting",
+        "what to do before a mushroom ceremony",
+        "trust let go be open",
+        "first psilocybin retreat"
+      ],
+      "intent": "informational",
+      "searcherQuestion": "I'm thinking of a mushroom retreat. What should I do in the weeks before?",
+      "angle": "Results are diet PDFs, booking checklists and magazine pieces. We put inner preparation first (set, setting, trust) and keep the practical part short. Published one month before our Feb 13-19 psilocybin retreat. Different from /blog/how-to-prepare-for-ayahuasca: other medicine, other preparation.",
+      "outline": [
+        "Preparation starts before you pack",
+        "Set and setting, in plain words",
+        "Four weeks before: health and medications come first",
+        "Two weeks before: quieter days",
+        "Trust, let go, be open: practicing surrender",
+        "The conversation about your dose",
+        "The first days home: plan them now",
+        "FAQ"
+      ],
+      "internalLinks": [
+        "/prepare",
+        "/psilocybin-retreat",
+        "/medical",
+        "/blog/psilocybin-retreat-mexico",
+        "/blog/ayahuasca-intention",
+        "/blog/microdosing-vs-macrodosing",
+        "/book-a-call"
+      ],
+      "sourceLeads": [
+        "Ido Hartogsohn, American Trip (2020), and his history of set and setting (2017)",
+        "Johnson, Richards & Griffiths 2008, J Psychopharmacology, guidelines for safety",
+        "Bill Richards, Sacred Knowledge (2015)",
+        "Psychedelic Support, 'The Power of Surrender'"
+      ],
+      "cta": "book-a-call",
+      "notes": "The month's main practical post. Medication changes only with the prescribing doctor; no washout times. Never give gram amounts. Follow /prepare for diet. Written for everyone, not women only."
+    },
+    {
+      "date": "2027-01-14",
+      "profile": "Pattern Breaker",
+      "slug": "emotional-sobriety",
+      "slugEs": "sobriedad-emocional",
+      "title": "Emotional sobriety: the work after you stop",
+      "titleEs": "Sobriedad emocional: el trabajo que empieza al dejar de beber",
+      "keyword": "emotional sobriety",
+      "keywordEs": "qué es la sobriedad emocional",
+      "secondary": [
+        "what is emotional sobriety",
+        "Bill W emotional sobriety letter",
+        "dry drunk",
+        "sober but unhappy",
+        "next frontier emotional sobriety"
+      ],
+      "intent": "informational",
+      "searcherQuestion": "I stopped, but I'm still restless and reactive. What is missing?",
+      "angle": "English results are book listings and workbooks around Bill W.'s 1958 article; the Spanish search returned no page that explains it. We offer a clear explanation and connect it to inner work. Different from the planned psychedelics and AA post (Bill W. and LSD): this one is about life after quitting, with no substance at its center.",
+      "outline": [
+        "Sober and still not at peace",
+        "Where the phrase comes from: Bill W., 1958",
+        "What emotional sobriety looks like on a normal day",
+        "The dependence under the dependence",
+        "Practices: pause, feel, name, ask",
+        "Riding out an urge without obeying it",
+        "Where a retreat fits, and where it does not",
+        "FAQ"
+      ],
+      "internalLinks": [
+        "/blog/ayahuasca-for-addiction",
+        "/blog/gabor-mate-ayahuasca",
+        "/blog/change-habits-after-retreat",
+        "/blog/stay-sober-during-the-holidays",
+        "/book-a-call"
+      ],
+      "sourceLeads": [
+        "Bill W., 'The Next Frontier: Emotional Sobriety', AA Grapevine, January 1958",
+        "Allen Berger, 12 Smart Things to Do When the Booze and Drugs Are Gone (Hazelden)",
+        "Bowen & Marlatt 2009, 'Surfing the urge'",
+        "Tian Dayton, Emotional Sobriety (2007)"
+      ],
+      "cta": "book-a-call",
+      "notes": "Avoid labeling people. Respect those whose recovery excludes every psychoactive substance. Not rehab."
+    },
+    {
+      "date": "2027-01-16",
+      "profile": "Returning Journeyer",
+      "slug": "ayahuasca-visions-meaning",
+      "slugEs": "visiones-de-ayahuasca-significado",
+      "title": "Ayahuasca visions: what do the snakes, jaguars and patterns mean?",
+      "titleEs": "Visiones de ayahuasca: qué significan la serpiente, el jaguar y las formas",
+      "keyword": "ayahuasca visions meaning",
+      "keywordEs": "visiones de ayahuasca significado",
+      "secondary": [
+        "snake in ayahuasca vision",
+        "jaguar ayahuasca",
+        "ayahuasca geometric patterns",
+        "kené Shipibo",
+        "how to interpret an ayahuasca vision"
+      ],
+      "intent": "informational",
+      "searcherQuestion": "I saw a snake in ceremony. Does it mean something?",
+      "angle": "Results are old academic texts, scanned books and newsletter pieces; none answers clearly in either language. We set the Amazonian reading beside the brain-based one, then show how to work with your own image. Our January ayahuasca retreat begins this day.",
+      "outline": [
+        "Why so many people see the same things",
+        "The serpent: the vine, change and wisdom",
+        "The jaguar: strength and guidance",
+        "Geometric patterns and Shipibo designs",
+        "What science says about visions",
+        "How to listen to a vision without forcing a meaning",
+        "When there are no visions",
+        "FAQ"
+      ],
+      "internalLinks": [
+        "/blog/what-ayahuasca-teaches",
+        "/blog/ayahuasca-and-spirituality",
+        "/blog/ayahuasca-ego-death",
+        "/blog/first-ayahuasca-ceremony",
+        "/ayahuasca-retreat",
+        "/book-a-call"
+      ],
+      "sourceLeads": [
+        "Benny Shanon, The Antipodes of the Mind (2002)",
+        "Luis Eduardo Luna & Pablo Amaringo, Ayahuasca Visions (1991)",
+        "Michael Harner, Hallucinogens and Shamanism (1973)",
+        "Aeon, 'The many realities of ayahuasca'",
+        "Emory University, Black Jaguar project"
+      ],
+      "cta": "book-a-call",
+      "notes": "Not a dream dictionary. Attribute each meaning to its people or author."
+    },
+    {
+      "date": "2027-01-18",
+      "profile": "Healing Seeker",
+      "slug": "ayahuasca-didnt-work",
+      "slugEs": "la-ayahuasca-no-me-hizo-efecto",
+      "title": "Ayahuasca didn't work? What a quiet night can mean",
+      "titleEs": "¿La ayahuasca no me hizo efecto? Lo que puede decir una noche tranquila",
+      "keyword": "ayahuasca didn't work",
+      "keywordEs": "la ayahuasca no me hizo efecto",
+      "secondary": [
+        "felt nothing on ayahuasca",
+        "why ayahuasca had no effect",
+        "no visions ayahuasca",
+        "ayahuasca first time nothing happened"
+      ],
+      "intent": "informational",
+      "searcherQuestion": "I went all that way and felt nothing. Did I do something wrong?",
+      "angle": "The leading page is a VICE article from 2018; the Spanish search returned almost nothing in Spanish. We answer the disappointment first, then the reasons, then what to do with a quiet night. Different from /blog/difficult-ayahuasca-ceremony (too much) as this is about too little.",
+      "outline": [
+        "First: you did nothing wrong",
+        "Why some nights are quiet",
+        "Expectation, control and the wish for fireworks",
+        "Effects that arrive the next day, or later",
+        "What to tell your guide",
+        "What a quiet night can teach",
+        "Should you try again?",
+        "FAQ"
+      ],
+      "internalLinks": [
+        "/blog/first-ayahuasca-ceremony",
+        "/blog/difficult-ayahuasca-ceremony",
+        "/blog/after-ayahuasca-integration",
+        "/blog/medications-unsafe-with-ayahuasca",
+        "/blog/ayahuasca-intention",
+        "/book-a-call"
+      ],
+      "sourceLeads": [
+        "Suzannah Weiss, VICE (2018), on ayahuasca with no effects",
+        "Psychedelic Support, 'Ayahuasca Did Nothing for Me'",
+        "Uthaug et al. 2021, Psychopharmacology, placebo-controlled ayahuasca retreat study",
+        "John Horgan, Scientific American, 'My Ayahuasca Trip'"
+      ],
+      "cta": "book-a-call",
+      "notes": "House view: no good or bad experiences, only experiences. Never suggest stopping medication or taking more on one's own to feel an effect."
+    },
+    {
+      "date": "2027-01-19",
+      "profile": "Local Seeker",
+      "slug": "ayahuasca-and-christianity",
+      "slugEs": "ayahuasca-y-religion-catolica",
+      "title": "Ayahuasca and Christianity: can faith and ceremony meet?",
+      "titleEs": "Ayahuasca y religión católica: ¿se puede tener fe e ir a una ceremonia?",
+      "keyword": "ayahuasca and Christianity",
+      "keywordEs": "ayahuasca y religión católica",
+      "secondary": [
+        "can a Christian take ayahuasca",
+        "is ayahuasca a sin",
+        "Santo Daime",
+        "es pecado tomar ayahuasca",
+        "visions of Jesus ayahuasca"
+      ],
+      "intent": "informational",
+      "searcherQuestion": "I'm Catholic and my family worries. Does ayahuasca go against my faith?",
+      "angle": "English results are academic papers and opinion; Spanish ones are mainly warnings from a Catholic news agency. We present both sides fairly, answer the family stigma that stops Mexican guests, and leave the decision to the reader's conscience.",
+      "outline": [
+        "The question behind the question: family and faith",
+        "What critics in the Church say",
+        "Where Christianity and ayahuasca already meet: Santo Daime and Amazonian healers",
+        "What people of faith describe",
+        "Do you need to believe anything to attend?",
+        "How to talk about it with your family",
+        "FAQ"
+      ],
+      "internalLinks": [
+        "/blog/ayahuasca-and-spirituality",
+        "/blog/maria-sabina-mushroom-velada",
+        "/blog/what-ayahuasca-teaches",
+        "/blog/is-ayahuasca-right-for-me",
+        "/book-a-call"
+      ],
+      "sourceLeads": [
+        "ACI Prensa, P. Eduardo Hayen on ayahuasca rituals (the critical view, quoted fairly)",
+        "Catholic Answers, 'Psychedelics and the Catholic Faith'",
+        "Commonweal, reporting on ayahuasca and the Church in the Amazon",
+        "Lisa Maria Madera, 'Visions of Christ in the Amazon'",
+        "Chacruna, 'When Jesus Meets Ayahuasca'"
+      ],
+      "cta": "book-a-call",
+      "notes": "Delicate: respectful tone, no arguing with doctrine and no claim that the Church approves. Carlos to confirm how we answer 'do I need to believe anything?'. Until then, use only what the site says."
+    },
+    {
+      "date": "2027-01-21",
+      "profile": "Psilocybin-Curious Woman",
+      "slug": "crying-on-mushrooms",
+      "slugEs": "llorar-con-hongos",
+      "title": "Crying on mushrooms: why the tears come",
+      "titleEs": "Llorar con hongos: por qué llegan las lágrimas",
+      "keyword": "why do I cry on mushrooms",
+      "keywordEs": "por qué lloro con los hongos",
+      "secondary": [
+        "crying on shrooms",
+        "psilocybin emotional release",
+        "crying during psilocybin ceremony",
+        "is it normal to cry on mushrooms"
+      ],
+      "intent": "informational",
+      "searcherQuestion": "Is it normal to cry during a mushroom journey, and what does it mean?",
+      "angle": "The top page is a low-authority blog with unsourced numbers. We can be the honest answer: what studies do and do not say, what people describe, and why tears are welcome in ceremony. Different from /blog/psilocybin-spiritual-experience (the mystical side).",
+      "outline": [
+        "Yes, it is normal",
+        "What people say the tears are about",
+        "What research says, and what nobody knows yet",
+        "Tears of grief, awe and relief",
+        "Letting it move without explaining it",
+        "The day after: soft and open",
+        "If the sadness stays",
+        "FAQ"
+      ],
+      "internalLinks": [
+        "/blog/psilocybin-spiritual-experience",
+        "/blog/psilocybin-myths",
+        "/blog/what-does-holding-space-mean",
+        "/blog/microdosing-vs-macrodosing",
+        "/psilocybin-retreat",
+        "/book-a-call"
+      ],
+      "sourceLeads": [
+        "2025 qualitative analysis of the mushroom come-up and come-down (PubMed 39915687)",
+        "Roseman et al. 2019, Frontiers in Pharmacology, emotional breakthrough inventory",
+        "Dacher Keltner, Awe (2023), on tears and awe",
+        "Michael Pollan, How to Change Your Mind (2018)"
+      ],
+      "cta": "book-a-call",
+      "notes": "Do not repeat unsourced percentages. Written for everyone. If low mood lasts, point to a professional."
+    },
+    {
+      "date": "2027-01-23",
+      "profile": "Crossroads",
+      "slug": "life-decisions-after-ayahuasca",
+      "slugEs": "decisiones-despues-de-la-ayahuasca",
+      "title": "Big life decisions after ayahuasca: why waiting helps",
+      "titleEs": "Grandes decisiones después de la ayahuasca: por qué conviene esperar",
+      "keyword": "life decisions after ayahuasca",
+      "keywordEs": "decisiones después de la ayahuasca",
+      "secondary": [
+        "quit my job after ayahuasca",
+        "divorce after ayahuasca",
+        "how long to wait after ayahuasca",
+        "ayahuasca told me to",
+        "ayahuasca integration decisions"
+      ],
+      "intent": "informational",
+      "searcherQuestion": "The ceremony showed me I should leave my job or my relationship. Should I do it now?",
+      "angle": "Existing guides give this one line inside general integration articles, with waiting times that disagree. Nobody gives it a full page. Published the day after our January retreat ends. Different from /blog/after-ayahuasca-integration (first days) and /blog/change-habits-after-retreat (habits).",
+      "outline": [
+        "Why everything feels so clear",
+        "Insight and instruction are not the same",
+        "How long should you wait? What guides say",
+        "Questions to test a decision",
+        "Small, reversible steps first",
+        "Telling the people it affects",
+        "When not to wait: your safety",
+        "FAQ"
+      ],
+      "internalLinks": [
+        "/blog/after-ayahuasca-integration",
+        "/blog/change-habits-after-retreat",
+        "/blog/midlife-spiritual-awakening",
+        "/blog/dark-night-of-the-soul-after-ayahuasca",
+        "/book-a-call"
+      ],
+      "sourceLeads": [
+        "ICEERS, integration resources and 'Deciding to take ayahuasca'",
+        "Life after Ayahuasca survey, Psychoactives 2023 (1,630 people)",
+        "The Third Wave, ayahuasca integration guide",
+        "Timmermann et al. 2021, Scientific Reports, psychedelics and beliefs"
+      ],
+      "cta": "book-a-call",
+      "notes": "No single waiting time is agreed; say so. Anyone in an unsafe home should seek help now, not wait."
+    },
+    {
+      "date": "2027-01-25",
+      "profile": "Healing Seeker",
+      "slug": "psychedelic-integration-journal-prompts",
+      "slugEs": "preguntas-de-integracion-psicodelica",
+      "title": "Psychedelic integration journal prompts: 30 questions for the weeks after",
+      "titleEs": "Preguntas de integración psicodélica: 30 ideas para escribir después",
+      "keyword": "psychedelic integration journal prompts",
+      "keywordEs": "preguntas para integrar una experiencia psicodélica",
+      "secondary": [
+        "ayahuasca integration journal",
+        "integration questions",
+        "how to integrate a psychedelic experience",
+        "journaling after ceremony",
+        "diario de integración"
+      ],
+      "intent": "informational",
+      "searcherQuestion": "I'm home with a full notebook and a full heart. What do I write now?",
+      "angle": "English results are often paid journals, clinic pages and ketamine companies; the Spanish search returned no list of questions in Spanish. We give a free, simple list arranged by moment. A page people save and share.",
+      "outline": [
+        "Why writing helps an experience settle",
+        "The first morning: catch it before it fades",
+        "Week one: body and feelings",
+        "Weeks two and three: patterns and people",
+        "Week four: one thing to live differently",
+        "If you do not like writing: draw, record, walk",
+        "When to stop writing and talk to someone",
+        "FAQ"
+      ],
+      "internalLinks": [
+        "/blog/after-ayahuasca-integration",
+        "/blog/change-habits-after-retreat",
+        "/blog/ayahuasca-intention",
+        "/blog/dark-night-of-the-soul-after-ayahuasca",
+        "/book-a-call"
+      ],
+      "sourceLeads": [
+        "Bathje, Majeski & Kudowor 2022, Frontiers in Psychology, integration models",
+        "MAPS, integration station and workbook",
+        "Psychedelic Support, 'Journaling Your Way Through Integration'",
+        "James Pennebaker, Opening Up by Writing It Down",
+        "Marc Aixalà, Psychedelic Integration (2022)"
+      ],
+      "cta": "book-a-call",
+      "notes": "The questions must be our own, not copied. The number in the title must match the final list."
+    },
+    {
+      "date": "2027-01-26",
+      "profile": "Pattern Breaker",
+      "slug": "support-a-loved-one-plant-medicine-retreat",
+      "slugEs": "como-apoyar-a-un-familiar-en-un-retiro",
+      "title": "How to support a loved one before and after a plant medicine retreat",
+      "titleEs": "Cómo apoyar a un familiar antes y después de un retiro de ayahuasca",
+      "keyword": "how to support someone after ayahuasca",
+      "keywordEs": "cómo apoyar a un familiar después de un retiro de ayahuasca",
+      "secondary": [
+        "my partner is doing ayahuasca",
+        "husband going to ayahuasca retreat",
+        "family member with addiction retreat",
+        "what to say after an ayahuasca retreat"
+      ],
+      "intent": "informational",
+      "searcherQuestion": "My husband, son or sister wants to go to a retreat to break a pattern. How can I help without pushing?",
+      "angle": "The search is full of couples' retreat listings; only a few pages speak to the person who stays home. Families often search for, suggest or pay for the retreat, so this answers a real reader nobody writes for.",
+      "outline": [
+        "If you are the one who stays home",
+        "Whose idea is it? Why it must be theirs",
+        "Honest questions to ask any retreat",
+        "Before they go: what helps and what does not",
+        "The first week home: less asking, more listening",
+        "If they slip, or nothing seems to change",
+        "Looking after yourself too",
+        "FAQ"
+      ],
+      "internalLinks": [
+        "/medical",
+        "/blog/how-to-choose-a-safe-ayahuasca-retreat",
+        "/blog/ayahuasca-for-addiction",
+        "/blog/change-habits-after-retreat",
+        "/blog/after-ayahuasca-integration",
+        "/book-a-call"
+      ],
+      "sourceLeads": [
+        "Fireside Project, 'Healing Within Family Dynamics'",
+        "Retreat Guru blog, ayahuasca and family",
+        "Heroic Hearts Project, retreats for military spouses",
+        "Robert Meyers, Get Your Loved One Sober (CRAFT approach)",
+        "Al-Anon literature on detaching with love"
+      ],
+      "cta": "book-a-call",
+      "notes": "Second practical post. Guests must arrive alcohol free; we are not rehab or detox. The decision and commitment must be the guest's own."
+    },
+    {
+      "date": "2027-01-28",
+      "profile": "Returning Journeyer",
+      "slug": "meditation-and-psychedelics",
+      "slugEs": "meditacion-y-psicodelicos",
+      "title": "Meditation and psychedelics: two doors, one house?",
+      "titleEs": "Meditación y psicodélicos: ¿dos puertas a la misma casa?",
+      "keyword": "meditation and psychedelics",
+      "keywordEs": "meditación y psicodélicos",
+      "secondary": [
+        "psilocybin and meditation",
+        "meditation vs psychedelics",
+        "meditation after psychedelics",
+        "Buddhism and psychedelics",
+        "ego dissolution meditation"
+      ],
+      "intent": "informational",
+      "searcherQuestion": "I meditate. Do psychedelics lead to the same place, and how do the two help each other?",
+      "angle": "The first page is nearly all research papers, so a warm, readable answer can stand out. We explain a retreat study with 39 meditators and give a practice for before and after ceremony.",
+      "outline": [
+        "Same place or a different one?",
+        "What happened when meditators took psilocybin",
+        "What a practice gives you before a ceremony",
+        "Sitting inside the ceremony: breath and attention",
+        "Afterwards: the cushion keeps the door open",
+        "What Buddhist teachers disagree about",
+        "A ten-minute practice to begin",
+        "FAQ"
+      ],
+      "internalLinks": [
+        "/blog/ayahuasca-ego-death",
+        "/blog/psilocybin-neuroplasticity",
+        "/blog/ayahuasca-and-spirituality",
+        "/blog/what-is-satori",
+        "/psilocybin-retreat",
+        "/book-a-call"
+      ],
+      "sourceLeads": [
+        "Smigielski et al. 2019, Scientific Reports, psilocybin in a mindfulness group retreat",
+        "Azmoodeh et al. 2023, 'Meditation Trips'",
+        "Allan Badiner (ed.), Zig Zag Zen",
+        "Jack Kornfield, After the Ecstasy, the Laundry (2000)"
+      ],
+      "cta": "book-a-call",
+      "notes": "Our psilocybin week includes Osho meditations (site). Meditation is not presented as a substitute for care."
+    },
+    {
+      "date": "2027-01-30",
+      "profile": "Caregiver",
+      "slug": "moral-injury-in-nurses",
+      "slugEs": "dano-moral-en-enfermeria",
+      "title": "Moral injury in nurses: when it isn't just burnout",
+      "titleEs": "Daño moral en enfermería: cuando no es solo burnout",
+      "keyword": "moral injury in nurses",
+      "keywordEs": "daño moral en enfermería",
+      "secondary": [
+        "moral injury vs burnout",
+        "moral injury healthcare",
+        "moral distress nursing",
+        "compassion fatigue",
+        "soul wound"
+      ],
+      "intent": "informational",
+      "searcherQuestion": "I'm not only tired. I feel I betrayed what I believe in. What is this?",
+      "angle": "Results explain the term for managers and journals; Spanish ones are theses. We speak to the person: conscience, guilt, meaning, forgiveness and ritual. Different from /blog/retreat-for-nurses-burnout, which is about exhaustion and choosing a retreat.",
+      "outline": [
+        "Tired, or wounded in your values?",
+        "Moral injury and burnout: the difference",
+        "It is not a personal failure",
+        "Guilt, grief and the need to be heard",
+        "Rituals of repair and self-forgiveness",
+        "What early psilocybin research with clinicians studied",
+        "Where to turn, and where a retreat fits",
+        "FAQ"
+      ],
+      "internalLinks": [
+        "/blog/retreat-for-nurses-burnout",
+        "/blog/what-does-holding-space-mean",
+        "/blog/ayahuasca-and-grief",
+        "/medical",
+        "/book-a-call"
+      ],
+      "sourceLeads": [
+        "Wendy Dean & Simon Talbot, If I Betray These Words (2023)",
+        "Dean et al. 2024, Federal Practitioner, moral injury in health care",
+        "Back et al. 2024, JAMA Network Open, psilocybin therapy for clinicians (30 people, depression)",
+        "Jonathan Shay, Achilles in Vietnam (1994)",
+        "Revista de Enfermería del IMSS, distrés moral y burnout"
+      ],
+      "cta": "book-a-call",
+      "notes": "The clinician trial measured depression in a clinical setting: do not carry its results over to our retreats. Include crisis support information. In Mexican law 'daño moral' also has a legal meaning; clarify in the Spanish intro."
+    }
+  ]
+}
